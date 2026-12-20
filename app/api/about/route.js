@@ -3,6 +3,9 @@ import prisma from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 
+// Always read the current text from the database, never a copy saved at build time.
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   const content = await prisma.siteContent.findMany();
   const obj = {};

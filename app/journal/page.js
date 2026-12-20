@@ -50,17 +50,17 @@ export default async function JournalPage() {
 
         <section className="mb-12">
           <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-2">Current Issue</h2>
-          <p className="font-mono text-[12px] text-[#999] mb-6">Vol. 1, Issue 1 (2026) · {papers.length} papers</p>
+          <p className="font-mono text-[12px] text-[#6f6f6f] mb-6">Vol. 1, Issue 1 (2026) · {papers.length} papers</p>
           <ol className="space-y-6">
             {papers.map((p, i) => (
               <li key={p.id} className="bg-white border border-[#d5d0c8] rounded p-5">
-                <div className="font-mono text-[10px] text-[#999] uppercase tracking-wider mb-1">Article {i + 1}</div>
+                <div className="font-mono text-[11px] text-[#6f6f6f] uppercase tracking-wider mb-1">Article {i + 1}</div>
                 <a href={`/papers/${p.id}`} className="font-serif text-lg font-semibold text-[#1a1a1a] hover:text-[#b91c1c] leading-tight block">{p.title}</a>
                 <div className="text-[13px] text-[#b91c1c] mt-1">{p.authors}</div>
                 <div className="flex flex-wrap gap-4 mt-3 text-[12px] font-mono">
                   <a href={`/papers/${p.id}`} className="text-[#1a1a1a] hover:text-[#b91c1c]">Abstract &amp; full text →</a>
                   {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="text-[#1a1a1a] hover:text-[#b91c1c]">PDF</a>}
-                  {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" className="text-[#999] hover:text-[#b91c1c]">DOI: {p.doi}</a>}
+                  {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" className="text-[#6f6f6f] hover:text-[#b91c1c]">DOI: {p.doi}</a>}
                 </div>
               </li>
             ))}
@@ -72,7 +72,7 @@ export default async function JournalPage() {
           <div className="grid md:grid-cols-2 gap-4">
             {info.map(([l, v]) => (
               <div key={l} className="bg-white border border-[#d5d0c8] rounded p-4">
-                <div className="font-mono text-[10px] text-[#999] uppercase tracking-wider">{l}</div>
+                <div className="font-mono text-[11px] text-[#6f6f6f] uppercase tracking-wider">{l}</div>
                 <div className="text-sm text-[#1a1a1a] mt-1">{v}</div>
               </div>
             ))}

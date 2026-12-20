@@ -15,6 +15,7 @@ export default function PublicSite({ data }) {
   const [readerPaper, setReaderPaper] = useState(null);
   const [readerFontSize, setReaderFontSize] = useState(16);
   const [heroSlide, setHeroSlide] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const seriesPapers = papers.filter(p => p.type === 'working');
   const otherPapers = papers.filter(p => p.type !== 'working');
   const heroPapers = [...seriesPapers].reverse();
@@ -32,8 +33,8 @@ export default function PublicSite({ data }) {
   }, [heroPapers.length]);
 
   const filteredPapers = filter === 'all'
-    ? [...seriesPapers, ...(otherPapers.length ? [{ id: '__other', __divider: true }] : []), ...otherPapers]
-    : papers.filter(p => p.type === filter);
+    ? [...heroPapers.slice(0, 4), ...(heroPapers.length > 4 ? [{ id: '__more', __more: true }] : []), ...(otherPapers.length ? [{ id: '__other', __divider: true }] : []), ...otherPapers]
+    : filter === 'working' ? heroPapers : papers.filter(p => p.type === filter);
   const submitContact = async (e) => { e.preventDefault(); await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...contactForm, type: 'contact' }) }); setContactSent(true); };
   const submitPaper = async (e) => { e.preventDefault(); await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...paperForm, type: 'paper' }) }); setPaperSent(true); };
 
@@ -75,14 +76,28 @@ export default function PublicSite({ data }) {
         <div className="max-w-[1200px] mx-auto px-8 py-3 flex justify-between items-center">
           <a href="#" className="flex items-center gap-3">
             <svg width="40" height="40" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#0c1220" strokeWidth="1.5"/><ellipse cx="22" cy="22" rx="12" ry="20" stroke="#0c1220" strokeWidth="1" transform="rotate(25 22 22)"/><ellipse cx="22" cy="22" rx="12" ry="20" stroke="#0c1220" strokeWidth="1" transform="rotate(-25 22 22)"/><circle cx="22" cy="22" r="2.5" fill="#b91c1c"/></svg>
-            <div><strong className="font-serif text-lg text-[#1a1a1a]">Geo-Strategic Studies</strong><br/><span className="font-mono text-[9px] tracking-[.22em] text-[#b91c1c] uppercase">Organisation · Independent Think-Tank</span></div>
+            <div><strong className="font-serif text-lg text-[#1a1a1a]">Geo-Strategic Studies</strong><br/><span className="font-mono text-[11px] tracking-[.22em] text-[#b91c1c] uppercase">Organisation · Independent Think-Tank</span></div>
           </a>
           <div className="hidden lg:flex items-center gap-1">
             {['About','Journal','Policy Briefs','Editorial Board','Resources','Call for Papers','Contact'].map(i=>(
               <a key={i} href={i==='Journal'?'/journal':`#${i.toLowerCase().replace(/ /g,'-')}`} className="text-[13px] font-medium text-[#3a3a3a] px-3 py-2 rounded hover:text-[#b91c1c] hover:bg-red-50 transition">{i}</a>
             ))}
           </div>
+          <button type="button" onClick={()=>setMenuOpen(o=>!o)} aria-label="Menu" aria-expanded={menuOpen} className="lg:hidden w-10 h-10 flex items-center justify-center rounded border border-[#d5d0c8] text-[#1a1a1a]">
+            {menuOpen
+              ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>}
+          </button>
         </div>
+        {menuOpen&&(
+          <div className="lg:hidden border-t border-[#d5d0c8] bg-white">
+            <div className="max-w-[1200px] mx-auto px-8 py-2 flex flex-col">
+              {['About','Journal','Policy Briefs','Editorial Board','Resources','Call for Papers','Contact'].map(i=>(
+                <a key={i} href={i==='Journal'?'/journal':`#${i.toLowerCase().replace(/ /g,'-')}`} onClick={()=>setMenuOpen(false)} className="py-3 text-[15px] font-medium text-[#1a1a1a] border-b border-[#eee] last:border-0 hover:text-[#b91c1c]">{i}</a>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* HERO */}
@@ -90,27 +105,26 @@ export default function PublicSite({ data }) {
         <div className="absolute inset-0 opacity-[.03]" style={{backgroundImage:'linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)',backgroundSize:'40px 40px'}}/>
         <div className="max-w-[1200px] mx-auto px-8 relative z-10 grid md:grid-cols-[1fr_400px] gap-12 items-end">
           <div>
-            <div className="font-mono text-[10px] tracking-[.3em] text-[#a67c37] mb-6 flex items-center gap-3"><span className="w-10 h-px bg-[#a67c37]"/>POLICY · RESEARCH · ANALYSIS</div>
+            <div className="font-mono text-[11px] tracking-[.3em] text-[#a67c37] mb-6 flex items-center gap-3"><span className="w-10 h-px bg-[#a67c37]"/>POLICY · RESEARCH · ANALYSIS</div>
             <h1 className="font-serif text-4xl md:text-5xl font-bold leading-[1.08] mb-6">Independent <em className="text-[#a67c37] italic">Strategic Research</em> for a Complex World</h1>
             <p className="text-white/50 text-lg max-w-xl mb-8 font-light leading-relaxed">An independent research institute and publisher of the GSSO Journal of International Security Studies, a peer-reviewed, open-access journal in international relations, strategic studies, and geopolitics.</p>
             <div className="flex gap-3 flex-wrap">
               <a href="/journal" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-6 py-3 rounded text-sm font-semibold transition">Current Issue →</a>
               <a href="#call-for-papers" className="border border-white/30 hover:bg-white/10 text-white px-6 py-3 rounded text-sm font-semibold transition">Submit Research</a>
-              <a href="#editorial-board" className="border border-white/30 hover:bg-white/10 text-white px-6 py-3 rounded text-sm font-semibold transition">Join Our Team</a>
             </div>
           </div>
           <div className="bg-white/[.04] border border-white/[.08] rounded p-6">
-            <div className="font-mono text-[9px] tracking-[.2em] text-[#a67c37] mb-4 uppercase flex justify-between items-center">
+            <div className="font-mono text-[11px] tracking-[.2em] text-[#a67c37] mb-4 uppercase flex justify-between items-center">
               <span>GSSO Journal of International Security Studies</span>
-              <span className="text-white/30">{heroSlide+1}/{heroPapers.length}</span>
+              <span className="text-white/60">{heroSlide+1}/{heroPapers.length}</span>
             </div>
             <div className="relative overflow-hidden" style={{minHeight:'120px'}}>
               {heroPapers.map((p,idx)=>(
                 <div key={p.id} className={`transition-all duration-500 ${idx===heroSlide?'opacity-100 translate-y-0':'opacity-0 absolute top-0 left-0 right-0 translate-y-4'}`}>
                   <a href="#journal" onClick={(e)=>{e.preventDefault();setExpandedPaper(p.id);document.getElementById('journal')?.scrollIntoView({behavior:'smooth'})}} className="block cursor-pointer group no-underline">
-                    <h4 className="font-serif text-[17px] text-white/90 font-semibold leading-tight group-hover:text-[#a67c37] transition">{p.title}</h4>
-                    <div className="font-mono text-[11px] text-white/30 mt-1">{p.authors}</div>
-                    <div className="font-mono text-[10px] text-[#b91c1c] mt-2 group-hover:text-[#a67c37] transition">Read paper →</div>
+                    <h4 className="font-serif text-[18px] text-white font-semibold leading-tight group-hover:text-[#a67c37] transition">{p.title}</h4>
+                    <div className="text-[13px] text-white/70 mt-1.5">{p.authors}</div>
+                    <div className="text-[13px] font-semibold text-[#d4a656] mt-3 group-hover:text-white transition">Read paper →</div>
                   </a>
                 </div>
               ))}
@@ -121,16 +135,16 @@ export default function PublicSite({ data }) {
               ))}
             </div>
             <div className="mt-5 pt-5 border-t border-white/[.06] text-center">
-              <div className="font-mono text-[10px] text-white/30 uppercase tracking-wider">Peer Reviewed Papers · Open Access</div>
+              <div className="font-mono text-[11px] text-white/60 uppercase tracking-wider">Peer Reviewed Papers · Open Access</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* TICKER */}
-      <div className="bg-[#b91c1c] py-2 overflow-hidden whitespace-nowrap">
-        <div className="inline-flex" style={{animation:'scroll 40s linear infinite'}}>
-          {[...tickers,...tickers].map((t,i)=>(<span key={i} className="font-mono text-[11px] tracking-[.08em] uppercase text-white/85 px-8">{t}</span>))}
+      <div className="bg-[#0c1220] border-t border-white/10 py-2.5 overflow-hidden whitespace-nowrap">
+        <div className="inline-flex" style={{animation:'scroll 90s linear infinite'}}>
+          {[...tickers,...tickers].map((t,i)=>(<span key={i} className="font-mono text-[11px] tracking-[.08em] uppercase text-white/55 px-8">{t}</span>))}
         </div>
         <style>{`@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
       </div>
@@ -148,7 +162,7 @@ export default function PublicSite({ data }) {
               ['03','Open-Access Journal',content.about_journal||'The GSSO Journal of International Security Studies publishes original, peer-reviewed research papers, policy briefs, and strategic commentaries. Vol. 1, Issue 1 appeared in 2026. All new submissions undergo double-blind peer review.'],
             ].map(([n,t,d])=>(
               <div key={n} className="pt-6 border-t-2 border-[#1a1a1a]">
-                <div className="font-mono text-[11px] text-[#999] mb-3">{n}</div>
+                <div className="font-mono text-[11px] text-[#6f6f6f] mb-3">{n}</div>
                 <h3 className="font-serif text-xl text-[#1a1a1a] font-semibold mb-3">{t}</h3>
                 <p className="text-sm text-[#6b6b6b] font-light leading-relaxed">{d}</p>
               </div>
@@ -173,7 +187,11 @@ export default function PublicSite({ data }) {
             </div>
           </div>
           <div className="divide-y divide-[#e8e4dc]">
-            {filteredPapers.map(p=>p.__divider?(
+            {filteredPapers.map(p=>p.__more?(
+              <div key={p.id} className="py-6">
+                <a href="/journal" className="inline-flex items-center gap-2 bg-[#1a1a1a] hover:bg-[#b91c1c] text-white px-5 py-3 rounded text-sm font-semibold transition">View all {heroPapers.length} papers in Vol. 1, Issue 1 →</a>
+              </div>
+            ):p.__divider?(
               <div key={p.id} className="pt-12 pb-4">
                 <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Not part of the journal</div>
                 <h3 className="font-serif text-2xl font-bold text-[#1a1a1a] mt-2">Other Publications by GSSO Researchers</h3>
@@ -181,27 +199,26 @@ export default function PublicSite({ data }) {
               </div>
             ):(
               <div key={p.id} className="py-5 hover:bg-red-50/30 transition cursor-pointer" onClick={(e)=>{if(e.target.closest("button")||e.target.closest("a"))return;setExpandedPaper(expandedPaper===p.id?null:p.id)}}>
-                <div className="grid md:grid-cols-[80px_1fr_160px_80px] gap-4 items-start">
-                  <div className="font-mono text-[11px] text-[#999]">{p.year}</div>
+                <div className="grid md:grid-cols-[1fr_auto] gap-4 items-start">
                   <div>
                     <h4 className="font-serif text-lg text-[#1a1a1a] font-semibold leading-tight">{p.title}</h4>
                     <div className="text-[13px] text-[#b91c1c] mt-1">{p.authors}</div>
+                    {p.type!=='working'&&<div className="text-[12px] text-[#6b6b6b] mt-1">{p.journal}{p.journal&&p.year?' · ':''}{p.year}</div>}
                     {expandedPaper!==p.id&&<p className="text-[13px] text-[#6b6b6b] font-light mt-1 line-clamp-2">{p.abstract}</p>}
                   </div>
-                  <div className="font-mono text-[10px] text-[#999]">{p.journal}</div>
-                  <div><span className={`font-mono text-[9px] uppercase px-2 py-1 rounded ${p.type==='working'?'bg-amber-50 text-amber-700':p.type==='brief'?'bg-green-50 text-green-700':'bg-red-50 text-[#b91c1c]'}`}>{p.type==='working'?'Peer Reviewed':p.type==='brief'?'Brief':'Article'}</span></div>
+                  <div><span className={`whitespace-nowrap font-mono text-[11px] uppercase px-2.5 py-1 rounded ${p.type==='working'?'bg-amber-50 text-amber-700':p.type==='brief'?'bg-green-50 text-green-700':'bg-red-50 text-[#b91c1c]'}`}>{p.type==='working'?'Peer Reviewed':p.type==='brief'?'Brief':'Article'}</span></div>
                 </div>
                 {expandedPaper===p.id&&(
-                  <div className="mt-4 ml-0 md:ml-[96px] bg-white border border-[#d5d0c8] rounded p-6">
-                    <h5 className="font-mono text-[10px] uppercase tracking-wider text-[#999] mb-2">Abstract</h5>
+                  <div className="mt-4 bg-white border border-[#d5d0c8] rounded p-6">
+                    <h5 className="font-mono text-[11px] uppercase tracking-wider text-[#6f6f6f] mb-2">Abstract</h5>
                     <p className="text-sm text-[#3a3a3a] leading-relaxed mb-4">{p.abstract}</p>
-                    {p.tags&&<div className="mb-4"><h5 className="font-mono text-[10px] uppercase tracking-wider text-[#999] mb-2">Keywords</h5><div className="flex flex-wrap gap-1">{p.tags.split(',').map(t=><span key={t} className="font-mono text-[10px] px-2 py-0.5 bg-[#f2f0eb] border border-[#d5d0c8] rounded text-[#6b6b6b]">{t.trim()}</span>)}</div></div>}
-                    <div className="flex flex-wrap gap-4 text-[12px] text-[#999] font-mono">
+                    {p.tags&&<div className="mb-4"><h5 className="font-mono text-[11px] uppercase tracking-wider text-[#6f6f6f] mb-2">Keywords</h5><div className="flex flex-wrap gap-1">{p.tags.split(',').map(t=><span key={t} className="font-mono text-[11px] px-2 py-0.5 bg-[#f2f0eb] border border-[#d5d0c8] rounded text-[#6b6b6b]">{t.trim()}</span>)}</div></div>}
+                    <div className="flex flex-wrap gap-4 text-[12px] text-[#6f6f6f] font-mono">
                       {p.journal&&<span>Published in: <strong className="text-[#1a1a1a]">{p.journal}</strong></span>}
                       {p.doi&&<span>DOI: <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" className="text-[#b91c1c] hover:underline" onClick={e=>e.stopPropagation()}>{p.doi}</a></span>}
                     </div>
                     <div className="mt-4 pt-4 border-t border-[#e8e4dc]">
-                      <h5 className="font-mono text-[10px] uppercase tracking-wider text-[#999] mb-2">Cite This Paper</h5>
+                      <h5 className="font-mono text-[11px] uppercase tracking-wider text-[#6f6f6f] mb-2">Cite This Paper</h5>
                       <div className="bg-[#f2f0eb] rounded p-3 text-[12px] text-[#3a3a3a] font-mono leading-relaxed">{p.authors} ({p.year}). &ldquo;{p.title}.&rdquo; {p.journal&&<em>{p.journal}</em>}.</div>
                     </div>
                     <div className="flex gap-2 mt-3">
@@ -223,13 +240,13 @@ export default function PublicSite({ data }) {
           <p className="text-[#6b6b6b] max-w-2xl font-light mb-8">Concise, policy-oriented analyses translating academic research into actionable recommendations for policymakers, diplomats, and institutional stakeholders.</p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-white border border-[#d5d0c8] rounded p-6 hover:border-[#b91c1c] transition">
-              <div className="font-mono text-[9px] text-[#b91c1c] uppercase tracking-wider mb-2">Accepting Submissions</div>
+              <div className="font-mono text-[11px] text-[#b91c1c] uppercase tracking-wider mb-2">Accepting Submissions</div>
               <h3 className="font-serif text-lg font-bold text-[#1a1a1a] mb-2">Submit a Policy Brief</h3>
               <p className="text-sm text-[#6b6b6b] font-light leading-relaxed mb-4">GSSO invites policy briefs (2,000–4,000 words) on topics within our research domains. Briefs should include an executive summary, policy context, analysis, and concrete recommendations.</p>
               <a href="#call-for-papers" className="text-[#b91c1c] text-sm font-semibold hover:underline">See submission guidelines →</a>
             </div>
             <div className="bg-white border border-[#d5d0c8] rounded p-6 hover:border-[#b91c1c] transition">
-              <div className="font-mono text-[9px] text-[#b91c1c] uppercase tracking-wider mb-2">Format</div>
+              <div className="font-mono text-[11px] text-[#b91c1c] uppercase tracking-wider mb-2">Format</div>
               <h3 className="font-serif text-lg font-bold text-[#1a1a1a] mb-2">Brief Structure</h3>
               <div className="text-sm text-[#6b6b6b] font-light leading-relaxed space-y-2">
                 <p><strong className="text-[#1a1a1a]">Executive Summary</strong> — 200-word overview with key recommendation</p>
@@ -250,7 +267,7 @@ export default function PublicSite({ data }) {
           <h2 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-2 mb-8">Areas of Expertise</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 border border-[#d5d0c8]" style={{gap:'1px',background:'#d5d0c8'}}>
             {[['🌐','International Relations','State behaviour, alliance dynamics, and institutional evolution.'],['⚛️','Nuclear Strategy & Arms Control','Deterrence, non-proliferation, and weapons governance.'],['🗺️','Geopolitics & Grand Strategy','Great-power competition, maritime chokepoints, corridors of influence.'],['🛡️','Security & Defence','Security architectures, military strategy, and asymmetric warfare.'],['🏛️','Political Science','Comparative politics, governance, populism, and statecraft.'],['🕊️','Peace & Conflict','Conflict dynamics, reconstruction, and humanitarian law.'],['🤖','Technology & Statecraft','AI, cyber, quantum, and the weaponisation of technology.'],['🌍','Regional Studies','South Asia, Middle East, Indo-Pacific, and the Islamic world.']].map(([i,t,d])=>(
-              <div key={t} className="bg-white p-6 hover:bg-red-50 transition"><div className="text-2xl mb-3">{i}</div><h4 className="font-serif text-[15px] text-[#1a1a1a] font-semibold mb-2">{t}</h4><p className="text-[12px] text-[#6b6b6b] font-light leading-relaxed">{d}</p></div>
+              <div key={t} className="bg-white p-6 hover:bg-red-50 transition"><div className="w-8 h-[2px] bg-[#b91c1c] mb-4"/><h4 className="font-serif text-[15px] text-[#1a1a1a] font-semibold mb-2">{t}</h4><p className="text-[12px] text-[#6b6b6b] font-light leading-relaxed">{d}</p></div>
             ))}
           </div>
         </div>
@@ -267,10 +284,10 @@ export default function PublicSite({ data }) {
           <h3 className="font-serif text-lg text-[#1a1a1a] font-semibold mb-4 pb-2 border-b-2 border-[#1a1a1a]">Editor-in-Chief</h3>
           <div className="bg-white border border-[#d5d0c8] rounded p-6 mb-8">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-full bg-[#f2f0eb] border border-[#d5d0c8] flex items-center justify-center font-serif text-lg text-[#999] shrink-0">EiC</div>
+              <div className="w-14 h-14 rounded-full bg-[#f2f0eb] border border-[#d5d0c8] flex items-center justify-center font-serif text-lg text-[#6f6f6f] shrink-0">EiC</div>
               <div>
                 <div className="font-serif text-lg font-bold text-[#1a1a1a]">Position Open — Call for Applications</div>
-                <div className="font-mono text-[10px] text-[#b91c1c] uppercase tracking-wider mt-0.5">Editor-in-Chief, GSSO Journal</div>
+                <div className="font-mono text-[11px] text-[#b91c1c] uppercase tracking-wider mt-0.5">Editor-in-Chief, GSSO Journal</div>
                 <p className="text-sm text-[#6b6b6b] font-light mt-2 leading-relaxed">We seek an established scholar (Associate Professor or above) with a distinguished publication record in international relations, strategic studies, or a cognate field. The Editor-in-Chief oversees editorial policy, manages the peer review process, and ensures the scholarly integrity of the journal.</p>
                 <a href="/apply/editor-in-chief" className="inline-block mt-3 bg-[#b91c1c] hover:bg-[#8b1515] text-white px-4 py-2 rounded text-sm font-semibold transition">View Full Description & Apply →</a>
               </div>
@@ -286,10 +303,10 @@ export default function PublicSite({ data }) {
               ['Technology, Climate & Emerging Threats','AI and warfare, cyber operations, climate-security nexus, critical minerals, and disinformation.'],
             ].map(([title,desc])=>(
               <div key={title} className="bg-white border border-[#d5d0c8] rounded p-5 hover:border-[#b91c1c] transition">
-                <div className="font-mono text-[9px] text-[#b91c1c] uppercase tracking-wider mb-2">Open Position</div>
+                <div className="font-mono text-[11px] text-[#b91c1c] uppercase tracking-wider mb-2">Open Position</div>
                 <h4 className="font-serif text-[15px] text-[#1a1a1a] font-semibold mb-2">{title}</h4>
                 <p className="text-[12px] text-[#6b6b6b] font-light leading-relaxed mb-3">{desc}</p>
-                <p className="text-[11px] text-[#999] mb-2">Seeking: Assistant/Associate Professor or Senior Postdoc with relevant peer-reviewed publications.</p><a href="/apply/associate-editor" className="text-[#b91c1c] text-[12px] font-semibold hover:underline">View Full Description & Apply →</a>
+                <p className="text-[11px] text-[#6f6f6f] mb-2">Seeking: Assistant/Associate Professor or Senior Postdoc with relevant peer-reviewed publications.</p><a href="/apply/associate-editor" className="text-[#b91c1c] text-[12px] font-semibold hover:underline">View Full Description & Apply →</a>
               </div>
             ))}
           </div>
@@ -303,7 +320,7 @@ export default function PublicSite({ data }) {
                 <div key={area} className="flex items-center gap-2"><div className="w-2 h-2 bg-[#b91c1c] rounded-full shrink-0"/><span className="text-sm text-[#3a3a3a]">{area}</span></div>
               ))}
             </div>
-            <p className="text-[11px] text-[#999] mb-3">Seeking: Assistant Professor, Associate Professor, Senior Postdoc, or Policy Researcher at a recognised institution.</p>
+            <p className="text-[11px] text-[#6f6f6f] mb-3">Seeking: Assistant Professor, Associate Professor, Senior Postdoc, or Policy Researcher at a recognised institution.</p>
             <a href="/apply/advisory-board" className="inline-block bg-[#1a1a1a] hover:bg-[#333] text-white px-4 py-2 rounded text-sm font-semibold transition">View Description & Apply →</a>
           </div>
 
@@ -316,7 +333,7 @@ export default function PublicSite({ data }) {
               </div>
               <div>
                 <div className="font-serif text-lg font-bold text-[#1a1a1a]">Dr. Naim Tahir Baig</div>
-                <div className="font-mono text-[10px] text-[#b91c1c] uppercase tracking-wider mt-0.5">Founding Director, GSSO</div>
+                <div className="font-mono text-[11px] text-[#b91c1c] uppercase tracking-wider mt-0.5">Founding Director, GSSO</div>
                 <p className="text-sm text-[#6b6b6b] font-light mt-2 leading-relaxed">Ph.D. in International Relations. Founding director of GSSO, with published research on nuclear deterrence, geopolitics, and South Asian security. Author of several independently published books on strategic affairs.</p>
               </div>
             </div>
@@ -355,13 +372,13 @@ export default function PublicSite({ data }) {
               {reviewerSent?(
                 <div className="text-center py-8"><div className="text-3xl mb-3">✓</div><h3 className="font-serif text-xl font-bold text-[#1a1a1a]">Registration Received</h3><p className="text-sm text-[#6b6b6b] mt-2">You have been added to our reviewer pool. We will contact you when a manuscript matching your expertise is received.</p></div>
               ):(
-                <><h3 className="font-serif text-lg font-bold text-[#1a1a1a] mb-1">Reviewer Registration</h3><p className="text-[11px] text-[#999] mb-4">Register your interest and expertise. We will contact you when a relevant manuscript is received.</p>
+                <><h3 className="font-serif text-lg font-bold text-[#1a1a1a] mb-1">Reviewer Registration</h3><p className="text-[11px] text-[#6f6f6f] mb-4">Register your interest and expertise. We will contact you when a relevant manuscript is received.</p>
                 <form onSubmit={submitReviewer} className="space-y-3">
-                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#999] mb-1">Full Name & Title *</label><input required placeholder="e.g. Dr. Jane Smith" value={reviewerForm.name} onChange={e=>setReviewerForm({...reviewerForm,name:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
-                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#999] mb-1">Institutional Email *</label><input required type="email" placeholder="jane.smith@university.edu" value={reviewerForm.email} onChange={e=>setReviewerForm({...reviewerForm,email:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
-                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#999] mb-1">Institution & Position *</label><input required placeholder="e.g. Postdoc, University of X" value={reviewerForm.institution} onChange={e=>setReviewerForm({...reviewerForm,institution:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
-                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#999] mb-1">Areas of Expertise *</label><textarea required rows={3} placeholder="List your research areas, e.g. nuclear deterrence, South Asian security, arms control theory..." value={reviewerForm.expertise} onChange={e=>setReviewerForm({...reviewerForm,expertise:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
-                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#999] mb-1">Google Scholar / ORCID / Profile URL</label><input placeholder="https://scholar.google.com/..." value={reviewerForm.scholar_url} onChange={e=>setReviewerForm({...reviewerForm,scholar_url:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
+                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#6f6f6f] mb-1">Full Name & Title *</label><input required placeholder="e.g. Dr. Jane Smith" value={reviewerForm.name} onChange={e=>setReviewerForm({...reviewerForm,name:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
+                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#6f6f6f] mb-1">Institutional Email *</label><input required type="email" placeholder="jane.smith@university.edu" value={reviewerForm.email} onChange={e=>setReviewerForm({...reviewerForm,email:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
+                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#6f6f6f] mb-1">Institution & Position *</label><input required placeholder="e.g. Postdoc, University of X" value={reviewerForm.institution} onChange={e=>setReviewerForm({...reviewerForm,institution:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
+                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#6f6f6f] mb-1">Areas of Expertise *</label><textarea required rows={3} placeholder="List your research areas, e.g. nuclear deterrence, South Asian security, arms control theory..." value={reviewerForm.expertise} onChange={e=>setReviewerForm({...reviewerForm,expertise:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
+                  <div><label className="block text-[11px] font-mono uppercase tracking-wider text-[#6f6f6f] mb-1">Google Scholar / ORCID / Profile URL</label><input placeholder="https://scholar.google.com/..." value={reviewerForm.scholar_url} onChange={e=>setReviewerForm({...reviewerForm,scholar_url:e.target.value})} className="w-full border border-[#d5d0c8] rounded px-3 py-2 text-sm focus:border-[#b91c1c] outline-none"/></div>
                   <button type="submit" className="w-full bg-[#b91c1c] hover:bg-[#8b1515] text-white py-3 rounded text-sm font-semibold transition">Register as Reviewer →</button>
                 </form></>
               )}
@@ -421,7 +438,7 @@ export default function PublicSite({ data }) {
                     <textarea required rows={4} placeholder="Abstract (200–300 words)" value={paperForm.abstract} onChange={e=>setPaperForm({...paperForm,abstract:e.target.value})} className="w-full bg-white/[.05] border border-white/10 rounded px-3 py-2 text-sm text-white focus:border-[#a67c37] outline-none"/>
                     <input placeholder="Keywords (comma separated)" value={paperForm.keywords} onChange={e=>setPaperForm({...paperForm,keywords:e.target.value})} className="w-full bg-white/[.05] border border-white/10 rounded px-3 py-2 text-sm text-white focus:border-[#a67c37] outline-none"/>
                     <button type="submit" className="w-full bg-[#b91c1c] hover:bg-[#8b1515] text-white py-3 rounded text-sm font-semibold transition">Submit for Review →</button>
-                    <p className="text-[10px] text-white/30 text-center">By submitting, you confirm this manuscript is original and not under review elsewhere.</p>
+                    <p className="text-[11px] text-white/60 text-center">By submitting, you confirm this manuscript is original and not under review elsewhere.</p>
                   </form>
                 </>
               )}
@@ -457,7 +474,7 @@ export default function PublicSite({ data }) {
               <p className="text-[#6b6b6b] font-light leading-relaxed mb-6">For editorial inquiries, manuscript submissions, board applications, or institutional collaboration.</p>
               {[['✉','General Enquiries','info@geostrategicstudies.org','mailto:info@geostrategicstudies.org'],['✉','Editorial & Submissions','submissions@geostrategicstudies.org','mailto:submissions@geostrategicstudies.org'],['✉','Editor','editor@geostrategicstudies.org','mailto:editor@geostrategicstudies.org'],['🌐','Website','geostrategicstudies.org','https://geostrategicstudies.org']].map(([i,l,v,href])=>(
                 <a key={l} href={href} target={href.startsWith('https')?'_blank':undefined} rel={href.startsWith('https')?'noreferrer':undefined} className="flex gap-3 mb-4 items-start p-3 -ml-3 rounded hover:bg-white border border-transparent hover:border-[#d5d0c8] transition cursor-pointer no-underline">
-                  <div className="w-9 h-9 border border-[#d5d0c8] rounded flex items-center justify-center shrink-0 text-sm">{i}</div>
+                  <div className="w-9 h-9 border border-[#d5d0c8] rounded flex items-center justify-center shrink-0 bg-white">{i==='🌐'?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" strokeWidth="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" strokeWidth="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>}</div>
                   <div className="text-[14px] text-[#6b6b6b]"><strong className="text-[#1a1a1a] block">{l}</strong>{v}</div>
                 </a>
               ))}
@@ -485,16 +502,16 @@ export default function PublicSite({ data }) {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#080d18] text-white/30 py-12 border-t-[3px] border-[#b91c1c]">
+      <footer className="bg-[#080d18] text-white/60 py-12 border-t-[3px] border-[#b91c1c]">
         <div className="max-w-[1200px] mx-auto px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
             <div className="col-span-2 md:col-span-1 max-w-xs">
               <div className="font-serif text-white/70 font-bold">Geo-Strategic Studies</div>
-              <div className="font-mono text-[9px] tracking-wider text-white/20 uppercase mt-0.5">Organisation · Independent Think-Tank</div>
+              <div className="font-mono text-[11px] tracking-wider text-white/50 uppercase mt-0.5">Organisation · Independent Think-Tank</div>
               <p className="text-sm mt-3 leading-relaxed">Independent research, policy analysis, and the GSSO Journal of International Security Studies, a peer-reviewed, open-access journal.</p>
             </div>
             <div className="text-sm space-y-2">
-              <div className="font-mono text-[10px] text-white/50 uppercase tracking-wider mb-3">Journal</div>
+              <div className="font-mono text-[11px] text-white/50 uppercase tracking-wider mb-3">Journal</div>
               <a href="/journal" className="block hover:text-[#a67c37] transition">Current Issue</a>
               <a href="#policy-briefs" className="block hover:text-[#a67c37] transition">Policy Briefs</a>
               <a href="#call-for-papers" className="block hover:text-[#a67c37] transition">Call for Papers</a>
@@ -504,14 +521,14 @@ export default function PublicSite({ data }) {
               <a href="/masthead" className="block hover:text-[#a67c37] transition">Masthead</a>
             </div>
             <div className="text-sm space-y-2">
-              <div className="font-mono text-[10px] text-white/50 uppercase tracking-wider mb-3">Organisation</div>
+              <div className="font-mono text-[11px] text-white/50 uppercase tracking-wider mb-3">Organisation</div>
               <a href="#about" className="block hover:text-[#a67c37] transition">About GSSO</a>
               <a href="#editorial-board" className="block hover:text-[#a67c37] transition">Editorial Board</a>
               <a href="#editorial-board" className="block hover:text-[#a67c37] transition">Join Our Team</a>
               <a href="#resources" className="block hover:text-[#a67c37] transition">Resources</a>
             </div>
             <div className="text-sm space-y-2">
-              <div className="font-mono text-[10px] text-white/50 uppercase tracking-wider mb-3">Contact</div>
+              <div className="font-mono text-[11px] text-white/50 uppercase tracking-wider mb-3">Contact</div>
               <a href="mailto:info@geostrategicstudies.org" className="block hover:text-[#a67c37] transition">info@geostrategicstudies.org</a>
               <a href="#contact" className="block hover:text-[#a67c37] transition">Contact Form</a>
               <a href="/privacy" className="block hover:text-[#a67c37] transition">Privacy Policy</a>
@@ -520,7 +537,7 @@ export default function PublicSite({ data }) {
           </div>
           <div className="border-t border-white/[.06] pt-6 flex justify-between items-center flex-wrap gap-4 text-[11px]">
             <span>&copy; 2026 Geo-Strategic Studies Organisation. All rights reserved.</span>
-            <span className="font-mono text-[10px] text-white/20">GSSO · Peer Reviewed Papers · Open Access</span>
+            <span className="font-mono text-[11px] text-white/50">GSSO · Peer Reviewed Papers · Open Access</span>
           </div>
         </div>
       </footer>
@@ -531,7 +548,7 @@ export default function PublicSite({ data }) {
         <div className="relative ml-auto w-full max-w-[900px] bg-[#faf9f6] h-full overflow-y-auto shadow-2xl" style={{animation:'slideIn .3s ease'}}>
           <style>{`@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}`}</style>
           <div className="sticky top-0 z-10 bg-[#0c1220] text-white px-8 py-4 flex justify-between items-center">
-            <div className="flex-1 min-w-0"><div className="font-mono text-[9px] tracking-wider text-[#a67c37] uppercase">GSSO</div><div className="font-serif text-sm font-semibold truncate mt-0.5">{readerPaper.title}</div></div>
+            <div className="flex-1 min-w-0"><div className="font-mono text-[11px] tracking-wider text-[#a67c37] uppercase">GSSO</div><div className="font-serif text-sm font-semibold truncate mt-0.5">{readerPaper.title}</div></div>
             <div className="flex items-center gap-3 ml-4 shrink-0">
               <button onClick={()=>setReaderFontSize(s=>Math.max(12,s-2))} className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition">A-</button>
               <button onClick={()=>setReaderFontSize(s=>Math.min(24,s+2))} className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition">A+</button>
@@ -539,24 +556,24 @@ export default function PublicSite({ data }) {
             </div>
           </div>
           <div className="px-8 md:px-16 py-10"><div className="max-w-[680px] mx-auto">
-            <span className={`font-mono text-[10px] uppercase px-2.5 py-1 rounded ${readerPaper.type==='paper'?'bg-red-50 text-[#b91c1c]':'bg-green-50 text-green-700'}`}>{readerPaper.type==='working'?'Peer Reviewed':readerPaper.type==='brief'?'Policy Brief':'Research Paper'}</span>
+            <span className={`font-mono text-[11px] uppercase px-2.5 py-1 rounded ${readerPaper.type==='paper'?'bg-red-50 text-[#b91c1c]':'bg-green-50 text-green-700'}`}>{readerPaper.type==='working'?'Peer Reviewed':readerPaper.type==='brief'?'Policy Brief':'Research Paper'}</span>
             <h1 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-4 mb-3 leading-tight">{readerPaper.title}</h1>
             <div className="text-[#b91c1c] font-medium mb-1">{readerPaper.authors}</div>
-            <div className="flex flex-wrap gap-3 text-[12px] text-[#999] font-mono mb-8">{readerPaper.journal&&<span>{readerPaper.journal}</span>}{readerPaper.doi&&<span>DOI: {readerPaper.doi}</span>}</div>
-            <div className="bg-[#f2f0eb] border border-[#d5d0c8] rounded p-6 mb-8"><h2 className="font-mono text-[10px] uppercase tracking-wider text-[#b91c1c] mb-2">Abstract</h2><p style={{fontSize:readerFontSize+'px'}} className="text-[#3a3a3a] leading-relaxed font-serif">{readerPaper.abstract}</p></div>
+            <div className="flex flex-wrap gap-3 text-[12px] text-[#6f6f6f] font-mono mb-8">{readerPaper.journal&&<span>{readerPaper.journal}</span>}{readerPaper.doi&&<span>DOI: {readerPaper.doi}</span>}</div>
+            <div className="bg-[#f2f0eb] border border-[#d5d0c8] rounded p-6 mb-8"><h2 className="font-mono text-[11px] uppercase tracking-wider text-[#b91c1c] mb-2">Abstract</h2><p style={{fontSize:readerFontSize+'px'}} className="text-[#3a3a3a] leading-relaxed font-serif">{readerPaper.abstract}</p></div>
             {readerPaper.tags&&<div className="mb-8"><div className="flex flex-wrap gap-2">{readerPaper.tags.split(',').map(t=><span key={t} className="font-mono text-[11px] px-3 py-1 bg-[#f2f0eb] border border-[#d5d0c8] rounded text-[#6b6b6b]">{t.trim()}</span>)}</div></div>}
             {readerPaper.url&&readerPaper.url.endsWith('.pdf')?(
               <div><div className="flex gap-2 mb-4"><a href={readerPaper.url} target="_blank" rel="noreferrer" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-4 py-2 rounded text-[12px] font-semibold transition">Download PDF</a></div><iframe src={readerPaper.url} className="w-full border border-[#d5d0c8] rounded" style={{height:'80vh'}} title={readerPaper.title}/></div>
             ):(
               <div className="bg-white border border-[#d5d0c8] rounded p-10 text-center"><div className="text-4xl mb-4">📄</div><h3 className="font-serif text-xl font-bold text-[#1a1a1a] mb-2">Full Text</h3><p className="text-sm text-[#6b6b6b] mb-6">Contact the editorial office to request the full manuscript.</p><a href="mailto:editor@geostrategicstudies.org" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-5 py-2.5 rounded text-sm font-semibold transition">Request Full Text</a></div>
             )}
-            <div className="mt-10 pt-6 border-t border-[#d5d0c8]"><h3 className="font-mono text-[10px] uppercase tracking-wider text-[#999] mb-2">Cite This Paper</h3><div className="bg-[#f2f0eb] rounded p-4 text-[12px] text-[#3a3a3a] font-mono leading-relaxed">{readerPaper.authors} ({readerPaper.year}). &ldquo;{readerPaper.title}.&rdquo; <em>{readerPaper.journal}</em>{readerPaper.doi&&`. DOI: ${readerPaper.doi}`}.</div></div>
+            <div className="mt-10 pt-6 border-t border-[#d5d0c8]"><h3 className="font-mono text-[11px] uppercase tracking-wider text-[#6f6f6f] mb-2">Cite This Paper</h3><div className="bg-[#f2f0eb] rounded p-4 text-[12px] text-[#3a3a3a] font-mono leading-relaxed">{readerPaper.authors} ({readerPaper.year}). &ldquo;{readerPaper.title}.&rdquo; <em>{readerPaper.journal}</em>{readerPaper.doi&&`. DOI: ${readerPaper.doi}`}.</div></div>
           </div></div>
         </div>
       </div>)}
 
       {/* BACK TO TOP */}
-      {showBtt&&(<button onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} className="fixed bottom-8 right-8 w-11 h-11 bg-[#b91c1c] hover:bg-[#8b1515] text-white rounded-full flex items-center justify-center shadow-lg transition z-50 text-lg">&uarr;</button>)}
+      {showBtt&&(<button onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} className="fixed bottom-6 right-6 w-10 h-10 bg-[#0c1220]/70 hover:bg-[#0c1220] text-white rounded-full flex items-center justify-center shadow-lg transition z-50 text-lg">&uarr;</button>)}
     </div>
   );
 }

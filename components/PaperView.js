@@ -100,7 +100,7 @@ export default function PaperView({ paper, relatedPapers }) {
                 <div className="text-4xl mb-4">📄</div>
                 <h3 className="font-serif text-xl font-bold text-[#1a1a1a] mb-2">Full Text Available</h3>
                 <p className="text-sm text-[#6b6b6b] mb-6 max-w-md mx-auto">
-                  The complete paper is published in JGSSO Volume 1, Number 11 (April 2026). 
+                  The complete paper is published in the GSSO Journal of International Security Studies, Vol. 1, Issue 1 (2026). 
                   Access the full text through our journal or the author's institutional profile.
                 </p>
                 <div className="flex gap-3 justify-center flex-wrap">
@@ -167,7 +167,7 @@ export default function PaperView({ paper, relatedPapers }) {
       <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]">
         <div className="max-w-[1200px] mx-auto px-8 flex justify-between items-center flex-wrap gap-4 text-[11px]">
           <span>© 2026 Geo-Strategic Studies Organisation. All rights reserved.</span>
-          <span className="font-mono text-[10px] text-white/20">JGSSO · Policy · Research · Analysis</span>
+          <span className="font-mono text-[10px] text-white/20">GSSO Journal of International Security Studies · Policy · Research · Analysis</span>
         </div>
       </footer>
     </div>

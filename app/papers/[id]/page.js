@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
   const paper = await prisma.paper.findUnique({ where: { id: params.id } });
   if (!paper) return { title: 'Paper Not Found' };
   return {
-    title: `${paper.title} — GSSO Journal`,
+    title: `${paper.title} — GSSO Journal of International Security Studies`,
     description: paper.abstract?.substring(0, 160),
     openGraph: {
       title: paper.title,

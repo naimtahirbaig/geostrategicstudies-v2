@@ -101,7 +101,7 @@ export default function PublicSite({ data }) {
           </div>
           <div className="bg-white/[.04] border border-white/[.08] rounded p-6">
             <div className="font-mono text-[9px] tracking-[.2em] text-[#a67c37] mb-4 uppercase flex justify-between items-center">
-              <span>GSSO Peer Reviewed Series (2026)</span>
+              <span>GSSO Journal of International Security Studies</span>
               <span className="text-white/30">{heroSlide+1}/{heroPapers.length}</span>
             </div>
             <div className="relative overflow-hidden" style={{minHeight:'120px'}}>
@@ -162,8 +162,8 @@ export default function PublicSite({ data }) {
         <div className="max-w-[1200px] mx-auto px-8">
           <div className="flex justify-between items-end mb-8 flex-wrap gap-4">
             <div>
-              <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">GSSO Peer Reviewed Series</div>
-              <h2 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-2">Peer Reviewed Papers (2026)</h2>
+              <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">GSSO Journal of International Security Studies</div>
+              <h2 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-2">Vol. 1, Issue 1 (2026)</h2>
               <p className="text-[13px] text-[#6b6b6b] font-light mt-1">Peer-reviewed research. All papers in this series have been peer reviewed. <a href="/peer-review-policy" className="text-[#b91c1c] hover:underline">See our Peer Review Policy →</a></p>
             </div>
             <div className="flex gap-1">

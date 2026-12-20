@@ -64,7 +64,7 @@ export default function MastheadPage() {
         <section>
           <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-6">Publication Information</h2>
           <div className="grid md:grid-cols-2 gap-4">
-            {[['ISSN','To be assigned'],['Publisher','Geo-Strategic Studies Organisation'],['Frequency','Quarterly (4 issues/year) — commencing late 2026'],['APCs','None. No submission fees.'],['License','CC BY 4.0 (Creative Commons Attribution)'],['DOI Prefix','10.59461/JGSSO'],['Review Type','Double-blind peer review'],['Current Status','GSSO Peer Reviewed Series']].map(([l,v])=>(
+            {[['ISSN','To be assigned'],['Publisher','Geo-Strategic Studies Organisation'],['Frequency','Quarterly (4 issues per year)'],['APCs','None. No submission fees.'],['License','CC BY 4.0 (Creative Commons Attribution)'],['DOIs','Assigned via Zenodo (10.5281/zenodo)'],['Review Type','Double-blind peer review'],['Current Issue','Vol. 1, Issue 1 (2026)']].map(([l,v])=>(
               <div key={l} className="bg-[#f2f0eb] border border-[#d5d0c8] rounded p-4">
                 <div className="font-mono text-[9px] text-[#999] uppercase tracking-wider">{l}</div>
                 <div className="text-[14px] text-[#1a1a1a] mt-0.5">{v}</div>

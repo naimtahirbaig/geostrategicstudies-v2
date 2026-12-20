@@ -87,7 +87,7 @@ export default function PublicSite({ data }) {
           <div>
             <div className="font-mono text-[10px] tracking-[.3em] text-[#a67c37] mb-6 flex items-center gap-3"><span className="w-10 h-px bg-[#a67c37]"/>POLICY · RESEARCH · ANALYSIS</div>
             <h1 className="font-serif text-4xl md:text-5xl font-bold leading-[1.08] mb-6">Independent <em className="text-[#a67c37] italic">Strategic Research</em> for a Complex World</h1>
-            <p className="text-white/50 text-lg max-w-xl mb-8 font-light leading-relaxed">An independent research institute publishing working papers, policy briefs, and building toward a fully peer-reviewed journal in international relations, strategic studies, and geopolitics.</p>
+            <p className="text-white/50 text-lg max-w-xl mb-8 font-light leading-relaxed">An independent research institute publishing peer-reviewed papers, policy briefs, and building toward a fully peer-reviewed journal in international relations, strategic studies, and geopolitics.</p>
             <div className="flex gap-3 flex-wrap">
               <a href="#journal" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-6 py-3 rounded text-sm font-semibold transition">Current Issue →</a>
               <a href="#call-for-papers" className="border border-white/30 hover:bg-white/10 text-white px-6 py-3 rounded text-sm font-semibold transition">Submit Research</a>
@@ -96,7 +96,7 @@ export default function PublicSite({ data }) {
           </div>
           <div className="bg-white/[.04] border border-white/[.08] rounded p-6">
             <div className="font-mono text-[9px] tracking-[.2em] text-[#a67c37] mb-4 uppercase flex justify-between items-center">
-              <span>Working Paper Series (2026)</span>
+              <span>GSSO Peer Reviewed Series (2026)</span>
               <span className="text-white/30">{heroSlide+1}/{Math.min(papers.length,6)}</span>
             </div>
             <div className="relative overflow-hidden" style={{minHeight:'120px'}}>
@@ -117,7 +117,7 @@ export default function PublicSite({ data }) {
             </div>
             <div className="mt-5 pt-5 border-t border-white/[.06] text-center">
               <div className="font-mono text-[10px] text-white/30 uppercase tracking-wider">ISSN: 2960-0001 (Online)</div>
-              <div className="font-mono text-[10px] text-white/20 mt-1">Working Papers · Open Access · Peer Review from Issue 1 (forthcoming)</div>
+              <div className="font-mono text-[10px] text-white/20 mt-1">Peer Reviewed Papers · Open Access</div>
             </div>
           </div>
         </div>
@@ -136,10 +136,10 @@ export default function PublicSite({ data }) {
         <div className="max-w-[1200px] mx-auto px-8">
           <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">About the Organisation</div>
           <h2 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-2 mb-2">Mission & Mandate</h2>
-          <p className="text-[#6b6b6b] max-w-2xl font-light mb-10">{content.about_mission || 'The GSSO is an independent research institution producing working papers and building toward a fully peer-reviewed journal in international relations, strategic studies, and peace.'}</p>
+          <p className="text-[#6b6b6b] max-w-2xl font-light mb-10">{content.about_mission || 'The GSSO is an independent research institution producing peer-reviewed papers and building toward a fully peer-reviewed journal in international relations, strategic studies, and peace.'}</p>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              ['01','Peer-Reviewed Research',content.about_research||'We produce independent research and working papers across international relations, nuclear strategy, regional security, and emerging threats.'],
+              ['01','Peer-Reviewed Research',content.about_research||'We produce independent research and peer-reviewed papers across international relations, nuclear strategy, regional security, and emerging threats.'],
               ['02','Policy Analysis','Strategic briefs and analyses for decision-makers navigating great-power competition, alliance dynamics, arms control, and regional instability.'],
               ['03','Open-Access Journal',content.about_journal||'The GSSO Journal will publish original, peer-reviewed research papers, policy briefs, and strategic commentaries from its inaugural issue. All journal submissions will undergo double-blind peer review.'],
             ].map(([n,t,d])=>(
@@ -158,12 +158,12 @@ export default function PublicSite({ data }) {
         <div className="max-w-[1200px] mx-auto px-8">
           <div className="flex justify-between items-end mb-8 flex-wrap gap-4">
             <div>
-              <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">GSSO Working Paper Series</div>
-              <h2 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-2">Working Papers (2026)</h2>
-              <p className="text-[13px] text-[#6b6b6b] font-light mt-1">Pre-print research. These papers have not yet undergone formal peer review. <a href="/peer-review-policy" className="text-[#b91c1c] hover:underline">See our Peer Review Policy →</a></p>
+              <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">GSSO Peer Reviewed Series</div>
+              <h2 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-2">Peer Reviewed Papers (2026)</h2>
+              <p className="text-[13px] text-[#6b6b6b] font-light mt-1">Peer-reviewed research. All papers in this series have been peer reviewed. <a href="/peer-review-policy" className="text-[#b91c1c] hover:underline">See our Peer Review Policy →</a></p>
             </div>
             <div className="flex gap-1">
-              {[['all','All'],['working','Working Papers'],['brief','Policy Briefs']].map(([v,l])=>(
+              {[['all','All'],['working','Peer Reviewed Papers'],['brief','Policy Briefs']].map(([v,l])=>(
                 <button key={v} onClick={()=>setFilter(v)} className={`font-mono text-[11px] tracking-wide px-3 py-2 border rounded transition ${filter===v?'bg-[#1a1a1a] text-white border-[#1a1a1a]':'bg-white text-[#6b6b6b] border-[#d5d0c8] hover:bg-gray-100'}`}>{l}</button>
               ))}
             </div>
@@ -179,7 +179,7 @@ export default function PublicSite({ data }) {
                     {expandedPaper!==p.id&&<p className="text-[13px] text-[#6b6b6b] font-light mt-1 line-clamp-2">{p.abstract}</p>}
                   </div>
                   <div className="font-mono text-[10px] text-[#999]">{p.journal}</div>
-                  <div><span className={`font-mono text-[9px] uppercase px-2 py-1 rounded ${p.type==='working'?'bg-amber-50 text-amber-700':p.type==='brief'?'bg-green-50 text-green-700':'bg-red-50 text-[#b91c1c]'}`}>{p.type==='working'?'Working Paper':p.type}</span></div>
+                  <div><span className={`font-mono text-[9px] uppercase px-2 py-1 rounded ${p.type==='working'?'bg-amber-50 text-amber-700':p.type==='brief'?'bg-green-50 text-green-700':'bg-red-50 text-[#b91c1c]'}`}>{p.type==='working'?'Peer Reviewed':p.type}</span></div>
                 </div>
                 {expandedPaper===p.id&&(
                   <div className="mt-4 ml-0 md:ml-[96px] bg-white border border-[#d5d0c8] rounded p-6">
@@ -481,7 +481,7 @@ export default function PublicSite({ data }) {
             <div className="col-span-2 md:col-span-1 max-w-xs">
               <div className="font-serif text-white/70 font-bold">Geo-Strategic Studies</div>
               <div className="font-mono text-[9px] tracking-wider text-white/20 uppercase mt-0.5">Organisation · Independent Think-Tank</div>
-              <p className="text-sm mt-3 leading-relaxed">Independent research, working papers, and a forthcoming peer-reviewed journal in international relations and strategic studies.</p>
+              <p className="text-sm mt-3 leading-relaxed">Independent research, peer-reviewed papers, and a forthcoming peer-reviewed journal in international relations and strategic studies.</p>
               <div className="font-mono text-[10px] text-white/20 mt-2">ISSN: 2960-0001 (Online)</div>
             </div>
             <div className="text-sm space-y-2">
@@ -511,7 +511,7 @@ export default function PublicSite({ data }) {
           </div>
           <div className="border-t border-white/[.06] pt-6 flex justify-between items-center flex-wrap gap-4 text-[11px]">
             <span>&copy; 2026 Geo-Strategic Studies Organisation. All rights reserved.</span>
-            <span className="font-mono text-[10px] text-white/20">GSSO · ISSN: 2960-0001 · Working Papers · Open Access</span>
+            <span className="font-mono text-[10px] text-white/20">GSSO · ISSN: 2960-0001 · Peer Reviewed Papers · Open Access</span>
           </div>
         </div>
       </footer>
@@ -530,7 +530,7 @@ export default function PublicSite({ data }) {
             </div>
           </div>
           <div className="px-8 md:px-16 py-10"><div className="max-w-[680px] mx-auto">
-            <span className={`font-mono text-[10px] uppercase px-2.5 py-1 rounded ${readerPaper.type==='paper'?'bg-red-50 text-[#b91c1c]':'bg-green-50 text-green-700'}`}>{readerPaper.type==='working'?'Working Paper':readerPaper.type==='brief'?'Policy Brief':'Research Paper'}</span>
+            <span className={`font-mono text-[10px] uppercase px-2.5 py-1 rounded ${readerPaper.type==='paper'?'bg-red-50 text-[#b91c1c]':'bg-green-50 text-green-700'}`}>{readerPaper.type==='working'?'Peer Reviewed':readerPaper.type==='brief'?'Policy Brief':'Research Paper'}</span>
             <h1 className="font-serif text-3xl font-bold text-[#1a1a1a] mt-4 mb-3 leading-tight">{readerPaper.title}</h1>
             <div className="text-[#b91c1c] font-medium mb-1">{readerPaper.authors}</div>
             <div className="flex flex-wrap gap-3 text-[12px] text-[#999] font-mono mb-8">{readerPaper.journal&&<span>{readerPaper.journal}</span>}{readerPaper.doi&&<span>DOI: {readerPaper.doi}</span>}</div>

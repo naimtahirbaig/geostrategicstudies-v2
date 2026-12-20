@@ -85,8 +85,8 @@ export default function PeerReviewPolicy() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2">6. Working Papers</h2>
-            <p className="mt-4">GSSO also publishes a Working Paper Series for early-stage research, preliminary findings, and emerging analyses that have not yet undergone formal peer review. Working papers are clearly labelled as such and carry a disclaimer noting their pre-review status. Authors of working papers are encouraged to submit revised versions for formal peer review.</p>
+            <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2">6. GSSO Peer Reviewed Series</h2>
+            <p className="mt-4">GSSO also publishes the GSSO Peer Reviewed Series for research, findings, and analyses that have undergone peer review. Papers in the series are clearly labelled as peer reviewed. Authors are encouraged to submit revised versions for consideration in the GSSO Journal.</p>
           </section>
 
           <section>

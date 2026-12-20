@@ -63,7 +63,7 @@ export default function EthicsPage() {
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li>All published PDFs are stored on GSSO&apos;s servers with redundant backups</li>
               <li>GSSO intends to apply for inclusion in the <a href="https://pkp.sfu.ca/pkp-pn/" target="_blank" rel="noreferrer" className="text-[#b91c1c] hover:underline">PKP Preservation Network</a> upon migration to Open Journal Systems (OJS)</li>
-              <li>DOIs are assigned to all published works via the 10.59461/JGSSO prefix</li>
+              <li>Papers in the GSSO Peer Reviewed Series will be deposited in the Zenodo open repository, which assigns each a permanent DOI; a GSSO Crossref DOI prefix will be introduced once the organisation is registered and the journal publishes its first peer-reviewed issue</li>
               <li>Authors are encouraged to deposit accepted manuscripts in institutional repositories</li>
             </ul>
           </section>

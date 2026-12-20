@@ -103,7 +103,7 @@ export default function ApplyPage({ params }) {
 
   if (!role) return (
     <div className="min-h-screen flex items-center justify-center" style={{ fontFamily: "'Libre Franklin', sans-serif" }}>
-      <div className="text-center"><h1 className="font-serif text-2xl font-bold mb-4">Position Not Found</h1><a href="/#editorial-board" className="text-[#b91c1c] hover:underline">← Back to Editorial Board</a></div>
+      <div className="text-center"><h1 className="font-serif text-2xl font-bold mb-4">Position Not Found</h1><a href="/editorial-board" className="text-[#b91c1c] hover:underline">← Back to Editorial Board</a></div>
     </div>
   );
 
@@ -125,7 +125,7 @@ export default function ApplyPage({ params }) {
             <svg width="36" height="36" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#0c1220" strokeWidth="1.5"/><ellipse cx="22" cy="22" rx="12" ry="20" stroke="#0c1220" strokeWidth="1" transform="rotate(25 22 22)"/><circle cx="22" cy="22" r="2.5" fill="#b91c1c"/></svg>
             <div><strong className="font-serif text-base text-[#1a1a1a]">GSSO</strong><br/><span className="font-mono text-[8px] tracking-[.22em] text-[#b91c1c] uppercase">Editorial Recruitment</span></div>
           </a>
-          <a href="/#editorial-board" className="text-[13px] text-[#3a3a3a] hover:text-[#b91c1c] transition">← Editorial Board</a>
+          <a href="/editorial-board" className="text-[13px] text-[#3a3a3a] hover:text-[#b91c1c] transition">← Editorial Board</a>
         </div>
       </nav>
 

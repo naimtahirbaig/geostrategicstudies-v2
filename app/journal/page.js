@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma';
+import IssueCover from '@/components/IssueCover';
 
 export const revalidate = 60;
 
@@ -24,11 +25,12 @@ const info = [
 ];
 
 const links = [
-  ['Editorial Board & Masthead', '/masthead'],
+  ['Editorial Board', '/editorial-board'],
+  ['Masthead', '/masthead'],
   ['Peer Review Policy', '/peer-review-policy'],
   ['Publication Ethics', '/ethics'],
-  ['Call for Papers & Author Guidelines', '/#call-for-papers'],
-  ['Join the Reviewer Pool', '/#editorial-board'],
+  ['Call for Papers & Author Guidelines', '/submit'],
+  ['Join the Reviewer Pool', '/editorial-board#reviewers'],
   ['Terms of Use', '/terms'],
 ];
 
@@ -39,16 +41,25 @@ export default async function JournalPage() {
       <nav className="sticky top-0 z-50 bg-white border-b border-[#d5d0c8]"><div className="max-w-[860px] mx-auto px-8 py-3 flex justify-between items-center"><a href="/" className="flex items-center gap-3"><svg width="36" height="36" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#0c1220" strokeWidth="1.5"/><ellipse cx="22" cy="22" rx="12" ry="20" stroke="#0c1220" strokeWidth="1" transform="rotate(25 22 22)"/><circle cx="22" cy="22" r="2.5" fill="#b91c1c"/></svg><div><strong className="font-serif text-base text-[#1a1a1a]">Geo-Strategic Studies</strong></div></a><a href="/" className="text-[13px] text-[#3a3a3a] hover:text-[#b91c1c]">&larr; Back to GSSO</a></div></nav>
 
       <div className="max-w-[860px] mx-auto px-8 py-16">
-        <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Published by the Geo-Strategic Studies Organisation</div>
-        <h1 className="font-serif text-4xl font-bold text-[#1a1a1a] mt-2 mb-3">GSSO Journal of International Security Studies</h1>
-        <p className="text-[#6b6b6b] text-sm mb-10">Online · Open Access · Peer Reviewed · Quarterly</p>
+        <div className="flex flex-col sm:flex-row gap-8 items-start mb-12">
+          <IssueCover className="w-40 h-[213px] shrink-0 shadow-lg"/>
+          <div>
+            <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Published by the Geo-Strategic Studies Organisation</div>
+            <h1 className="font-serif text-4xl font-bold text-[#1a1a1a] mt-2 mb-3">GSSO Journal of International Security Studies</h1>
+            <p className="text-[#6b6b6b] text-sm mb-5">Online · Open Access · Peer Reviewed · Quarterly</p>
+            <div className="flex gap-3 flex-wrap">
+              <a href="#current-issue" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-5 py-2.5 rounded text-sm font-semibold transition">Current Issue</a>
+              <a href="/submit" className="border border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white text-[#1a1a1a] px-5 py-2.5 rounded text-sm font-semibold transition">Submit a Manuscript</a>
+            </div>
+          </div>
+        </div>
 
         <section className="mb-12">
           <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-4">Aims &amp; Scope</h2>
           <p className="text-[15px] leading-relaxed">The GSSO Journal of International Security Studies publishes original, peer-reviewed research, policy briefs and strategic commentaries in international relations, strategic studies, nuclear deterrence and arms control, geopolitics, regional security, emerging technologies, and peace and conflict. It aims to connect rigorous scholarship with policy-relevant analysis, and welcomes submissions from scholars and practitioners worldwide.</p>
         </section>
 
-        <section className="mb-12">
+        <section id="current-issue" className="mb-12 scroll-mt-20">
           <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-2">Current Issue</h2>
           <p className="font-mono text-[12px] text-[#6f6f6f] mb-6">Vol. 1, Issue 1 (2026) · {papers.length} papers</p>
           <ol className="space-y-6">

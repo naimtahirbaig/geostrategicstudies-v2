@@ -28,7 +28,7 @@ async function main() {
   }
 
   const meta = {
-    journal_issn: '2960-0001',
+    journal_issn: '',
     journal_name: 'Journal of Geo-Strategic Studies Organisation (JGSSO)',
     journal_volume: 'Volume 1, Number 11 — April 2026',
     editor_in_chief: 'Prof. Richard N. Haass, President Emeritus, GSSO',
@@ -41,7 +41,7 @@ async function main() {
   for (const [key, value] of Object.entries(meta)) {
     await prisma.siteContent.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
-  console.log('\n✓ Updated journal metadata (ISSN: 2960-0001, editorial board)');
+  console.log('\n✓ Updated journal metadata (editorial board)');
   console.log('Done! 11 papers + metadata processed.');
 }
 

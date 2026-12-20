@@ -16,7 +16,7 @@ export default function PeerReviewPolicy() {
       <div className="max-w-[860px] mx-auto px-8 py-16">
         <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Policy Document</div>
         <h1 className="font-serif text-4xl font-bold text-[#1a1a1a] mt-2 mb-2">Peer Review Policy</h1>
-        <p className="text-[#6b6b6b] text-sm mb-12">Geo-Strategic Studies Organisation (GSSO) · ISSN: 2960-0001 · Last updated: April 2026</p>
+        <p className="text-[#6b6b6b] text-sm mb-12">Geo-Strategic Studies Organisation (GSSO) · Last updated: April 2026</p>
 
         <div className="prose max-w-none text-[15px] text-[#3a3a3a] leading-relaxed space-y-8">
 
@@ -104,7 +104,7 @@ export default function PeerReviewPolicy() {
       </div>
 
       <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]">
-        <div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">© 2026 Geo-Strategic Studies Organisation. All rights reserved. · ISSN: 2960-0001</div>
+        <div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">© 2026 Geo-Strategic Studies Organisation. All rights reserved.</div>
       </footer>
     </div>
   );

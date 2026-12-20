@@ -15,6 +15,9 @@ export default function PublicSite({ data }) {
   const [readerPaper, setReaderPaper] = useState(null);
   const [readerFontSize, setReaderFontSize] = useState(16);
   const [heroSlide, setHeroSlide] = useState(0);
+  const seriesPapers = papers.filter(p => p.type === 'working');
+  const otherPapers = papers.filter(p => p.type !== 'working');
+  const heroPapers = [...seriesPapers].reverse();
 
   useEffect(() => {
     const h = () => setShowBtt(window.scrollY > 600);
@@ -24,11 +27,13 @@ export default function PublicSite({ data }) {
 
   useEffect(() => {
     if (papers.length === 0) return;
-    const t = setInterval(() => setHeroSlide(s => (s + 1) % Math.min(papers.length, 6)), 4000);
+    const t = setInterval(() => setHeroSlide(s => (s + 1) % Math.max(heroPapers.length, 1)), 4000);
     return () => clearInterval(t);
-  }, [papers.length]);
+  }, [heroPapers.length]);
 
-  const filteredPapers = filter === 'all' ? papers : papers.filter(p => p.type === filter);
+  const filteredPapers = filter === 'all'
+    ? [...seriesPapers, ...(otherPapers.length ? [{ id: '__other', __divider: true }] : []), ...otherPapers]
+    : papers.filter(p => p.type === filter);
   const submitContact = async (e) => { e.preventDefault(); await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...contactForm, type: 'contact' }) }); setContactSent(true); };
   const submitPaper = async (e) => { e.preventDefault(); await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...paperForm, type: 'paper' }) }); setPaperSent(true); };
 
@@ -97,10 +102,10 @@ export default function PublicSite({ data }) {
           <div className="bg-white/[.04] border border-white/[.08] rounded p-6">
             <div className="font-mono text-[9px] tracking-[.2em] text-[#a67c37] mb-4 uppercase flex justify-between items-center">
               <span>GSSO Peer Reviewed Series (2026)</span>
-              <span className="text-white/30">{heroSlide+1}/{Math.min(papers.length,6)}</span>
+              <span className="text-white/30">{heroSlide+1}/{heroPapers.length}</span>
             </div>
             <div className="relative overflow-hidden" style={{minHeight:'120px'}}>
-              {papers.slice(0,6).map((p,idx)=>(
+              {heroPapers.map((p,idx)=>(
                 <div key={p.id} className={`transition-all duration-500 ${idx===heroSlide?'opacity-100 translate-y-0':'opacity-0 absolute top-0 left-0 right-0 translate-y-4'}`}>
                   <a href="#journal" onClick={(e)=>{e.preventDefault();setExpandedPaper(p.id);document.getElementById('journal')?.scrollIntoView({behavior:'smooth'})}} className="block cursor-pointer group no-underline">
                     <h4 className="font-serif text-[17px] text-white/90 font-semibold leading-tight group-hover:text-[#a67c37] transition">{p.title}</h4>
@@ -111,13 +116,12 @@ export default function PublicSite({ data }) {
               ))}
             </div>
             <div className="flex gap-1.5 mt-4">
-              {papers.slice(0,6).map((_,idx)=>(
+              {heroPapers.map((_,idx)=>(
                 <button key={idx} onClick={()=>setHeroSlide(idx)} className={`h-1 rounded-full transition-all ${idx===heroSlide?'bg-[#a67c37] w-6':'bg-white/20 w-3 hover:bg-white/40'}`}/>
               ))}
             </div>
             <div className="mt-5 pt-5 border-t border-white/[.06] text-center">
-              <div className="font-mono text-[10px] text-white/30 uppercase tracking-wider">ISSN: 2960-0001 (Online)</div>
-              <div className="font-mono text-[10px] text-white/20 mt-1">Peer Reviewed Papers · Open Access</div>
+              <div className="font-mono text-[10px] text-white/30 uppercase tracking-wider">Peer Reviewed Papers · Open Access</div>
             </div>
           </div>
         </div>
@@ -169,7 +173,13 @@ export default function PublicSite({ data }) {
             </div>
           </div>
           <div className="divide-y divide-[#e8e4dc]">
-            {filteredPapers.map(p=>(
+            {filteredPapers.map(p=>p.__divider?(
+              <div key={p.id} className="pt-12 pb-4">
+                <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Not part of the GSSO series</div>
+                <h3 className="font-serif text-2xl font-bold text-[#1a1a1a] mt-2">Other Publications by GSSO Researchers</h3>
+                <p className="text-[13px] text-[#6b6b6b] font-light mt-1">Earlier work by GSSO researchers, published in other journals or posted as preprints. Listed for reference.</p>
+              </div>
+            ):(
               <div key={p.id} className="py-5 hover:bg-red-50/30 transition cursor-pointer" onClick={(e)=>{if(e.target.closest("button")||e.target.closest("a"))return;setExpandedPaper(expandedPaper===p.id?null:p.id)}}>
                 <div className="grid md:grid-cols-[80px_1fr_160px_80px] gap-4 items-start">
                   <div className="font-mono text-[11px] text-[#999]">{p.year}</div>
@@ -179,7 +189,7 @@ export default function PublicSite({ data }) {
                     {expandedPaper!==p.id&&<p className="text-[13px] text-[#6b6b6b] font-light mt-1 line-clamp-2">{p.abstract}</p>}
                   </div>
                   <div className="font-mono text-[10px] text-[#999]">{p.journal}</div>
-                  <div><span className={`font-mono text-[9px] uppercase px-2 py-1 rounded ${p.type==='working'?'bg-amber-50 text-amber-700':p.type==='brief'?'bg-green-50 text-green-700':'bg-red-50 text-[#b91c1c]'}`}>{p.type==='working'?'Peer Reviewed':p.type}</span></div>
+                  <div><span className={`font-mono text-[9px] uppercase px-2 py-1 rounded ${p.type==='working'?'bg-amber-50 text-amber-700':p.type==='brief'?'bg-green-50 text-green-700':'bg-red-50 text-[#b91c1c]'}`}>{p.type==='working'?'Peer Reviewed':p.type==='brief'?'Brief':'Article'}</span></div>
                 </div>
                 {expandedPaper===p.id&&(
                   <div className="mt-4 ml-0 md:ml-[96px] bg-white border border-[#d5d0c8] rounded p-6">
@@ -307,7 +317,7 @@ export default function PublicSite({ data }) {
               <div>
                 <div className="font-serif text-lg font-bold text-[#1a1a1a]">Dr. Naim Tahir Baig</div>
                 <div className="font-mono text-[10px] text-[#b91c1c] uppercase tracking-wider mt-0.5">Founding Director, GSSO</div>
-                <p className="text-sm text-[#6b6b6b] font-light mt-2 leading-relaxed">Ph.D. in International Relations. Founding director of GSSO, with published research on nuclear deterrence, geopolitics, and South Asian security. Author of independently published works available on Amazon, Barnes & Noble, and other platforms.</p>
+                <p className="text-sm text-[#6b6b6b] font-light mt-2 leading-relaxed">Ph.D. in International Relations. Founding director of GSSO, with published research on nuclear deterrence, geopolitics, and South Asian security. Author of several independently published books on strategic affairs.</p>
               </div>
             </div>
           </div>
@@ -365,7 +375,7 @@ export default function PublicSite({ data }) {
         <div className="max-w-[1200px] mx-auto px-8">
           <div className="font-mono text-[11px] tracking-[.2em] text-[#a67c37] uppercase">Open Call</div>
           <h2 className="font-serif text-3xl font-bold text-white mt-2 mb-2">Call for Papers</h2>
-          <p className="text-white/50 max-w-2xl font-light mb-10">The GSSO Journal of International Security Studies (ISSN: 2960-0001) invites original submissions from scholars, analysts, and practitioners worldwide for its upcoming issues.</p>
+          <p className="text-white/50 max-w-2xl font-light mb-10">The GSSO Journal of International Security Studies invites original submissions from scholars, analysts, and practitioners worldwide for its upcoming issues.</p>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div>
@@ -482,7 +492,6 @@ export default function PublicSite({ data }) {
               <div className="font-serif text-white/70 font-bold">Geo-Strategic Studies</div>
               <div className="font-mono text-[9px] tracking-wider text-white/20 uppercase mt-0.5">Organisation · Independent Think-Tank</div>
               <p className="text-sm mt-3 leading-relaxed">Independent research, peer-reviewed papers, and a forthcoming peer-reviewed journal in international relations and strategic studies.</p>
-              <div className="font-mono text-[10px] text-white/20 mt-2">ISSN: 2960-0001 (Online)</div>
             </div>
             <div className="text-sm space-y-2">
               <div className="font-mono text-[10px] text-white/50 uppercase tracking-wider mb-3">Journal</div>
@@ -511,7 +520,7 @@ export default function PublicSite({ data }) {
           </div>
           <div className="border-t border-white/[.06] pt-6 flex justify-between items-center flex-wrap gap-4 text-[11px]">
             <span>&copy; 2026 Geo-Strategic Studies Organisation. All rights reserved.</span>
-            <span className="font-mono text-[10px] text-white/20">GSSO · ISSN: 2960-0001 · Peer Reviewed Papers · Open Access</span>
+            <span className="font-mono text-[10px] text-white/20">GSSO · Peer Reviewed Papers · Open Access</span>
           </div>
         </div>
       </footer>
@@ -522,7 +531,7 @@ export default function PublicSite({ data }) {
         <div className="relative ml-auto w-full max-w-[900px] bg-[#faf9f6] h-full overflow-y-auto shadow-2xl" style={{animation:'slideIn .3s ease'}}>
           <style>{`@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}`}</style>
           <div className="sticky top-0 z-10 bg-[#0c1220] text-white px-8 py-4 flex justify-between items-center">
-            <div className="flex-1 min-w-0"><div className="font-mono text-[9px] tracking-wider text-[#a67c37] uppercase">GSSO · ISSN: 2960-0001</div><div className="font-serif text-sm font-semibold truncate mt-0.5">{readerPaper.title}</div></div>
+            <div className="flex-1 min-w-0"><div className="font-mono text-[9px] tracking-wider text-[#a67c37] uppercase">GSSO</div><div className="font-serif text-sm font-semibold truncate mt-0.5">{readerPaper.title}</div></div>
             <div className="flex items-center gap-3 ml-4 shrink-0">
               <button onClick={()=>setReaderFontSize(s=>Math.max(12,s-2))} className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition">A-</button>
               <button onClick={()=>setReaderFontSize(s=>Math.min(24,s+2))} className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition">A+</button>

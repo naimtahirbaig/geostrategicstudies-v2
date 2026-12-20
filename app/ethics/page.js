@@ -8,7 +8,7 @@ export default function EthicsPage() {
       <div className="max-w-[860px] mx-auto px-8 py-16">
         <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Policy Documents</div>
         <h1 className="font-serif text-4xl font-bold text-[#1a1a1a] mt-2 mb-2">Publication Ethics & Policies</h1>
-        <p className="text-[#6b6b6b] text-sm mb-4">Geo-Strategic Studies Organisation · ISSN: 2960-0001 · Last updated: April 2026</p>
+        <p className="text-[#6b6b6b] text-sm mb-4">Geo-Strategic Studies Organisation · Last updated: April 2026</p>
         <p className="text-sm text-[#6b6b6b] font-light mb-12">GSSO is committed to upholding the highest standards of publication ethics. These policies are aligned with the <a href="https://publicationethics.org" target="_blank" rel="noreferrer" className="text-[#b91c1c] hover:underline">Committee on Publication Ethics (COPE)</a> Core Practices and the <a href="https://doaj.org" target="_blank" rel="noreferrer" className="text-[#b91c1c] hover:underline">Directory of Open Access Journals (DOAJ)</a> criteria.</p>
 
         <div className="prose max-w-none text-[15px] text-[#3a3a3a] leading-relaxed space-y-10">
@@ -109,7 +109,7 @@ export default function EthicsPage() {
         </div>
       </div>
 
-      <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]"><div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">&copy; 2026 Geo-Strategic Studies Organisation. ISSN: 2960-0001</div></footer>
+      <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]"><div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">&copy; 2026 Geo-Strategic Studies Organisation.</div></footer>
     </div>
   );
 }

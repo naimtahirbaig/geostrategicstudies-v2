@@ -16,7 +16,7 @@ export default function MastheadPage() {
       <div className="max-w-[860px] mx-auto px-8 py-16">
         <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Governance</div>
         <h1 className="font-serif text-4xl font-bold text-[#1a1a1a] mt-2 mb-2">Masthead</h1>
-        <p className="text-[#6b6b6b] text-sm mb-12">GSSO Journal of International Security Studies · ISSN: 2960-0001</p>
+        <p className="text-[#6b6b6b] text-sm mb-12">GSSO Journal of International Security Studies</p>
 
         <section className="mb-12">
           <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-6">Founding Director</h2>
@@ -64,7 +64,7 @@ export default function MastheadPage() {
         <section>
           <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-6">Publication Information</h2>
           <div className="grid md:grid-cols-2 gap-4">
-            {[['ISSN','2960-0001 (Online)'],['Publisher','Geo-Strategic Studies Organisation'],['Frequency','Quarterly (4 issues/year) — commencing late 2026'],['APCs','None. No submission fees.'],['License','CC BY 4.0 (Creative Commons Attribution)'],['DOI Prefix','10.59461/JGSSO'],['Review Type','Double-blind peer review'],['Current Status','GSSO Peer Reviewed Series']].map(([l,v])=>(
+            {[['ISSN','To be assigned'],['Publisher','Geo-Strategic Studies Organisation'],['Frequency','Quarterly (4 issues/year) — commencing late 2026'],['APCs','None. No submission fees.'],['License','CC BY 4.0 (Creative Commons Attribution)'],['DOI Prefix','10.59461/JGSSO'],['Review Type','Double-blind peer review'],['Current Status','GSSO Peer Reviewed Series']].map(([l,v])=>(
               <div key={l} className="bg-[#f2f0eb] border border-[#d5d0c8] rounded p-4">
                 <div className="font-mono text-[9px] text-[#999] uppercase tracking-wider">{l}</div>
                 <div className="text-[14px] text-[#1a1a1a] mt-0.5">{v}</div>
@@ -74,7 +74,7 @@ export default function MastheadPage() {
         </section>
       </div>
 
-      <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]"><div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">&copy; 2026 Geo-Strategic Studies Organisation. ISSN: 2960-0001</div></footer>
+      <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]"><div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">&copy; 2026 Geo-Strategic Studies Organisation.</div></footer>
     </div>
   );
 }

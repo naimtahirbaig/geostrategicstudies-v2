@@ -19,7 +19,7 @@ export default function PaperView({ paper, relatedPapers }) {
       {/* TOPBAR */}
       <div className="bg-[#0c1220] py-1.5 text-[11px] text-white/50 tracking-wide">
         <div className="max-w-[1200px] mx-auto px-8 flex justify-between items-center">
-          <span>GSSO Journal of International Security Studies · ISSN: 2960-0001</span>
+          <span>GSSO Journal of International Security Studies</span>
           <a href="/" className="hover:text-white/80 transition">← Back to GSSO</a>
         </div>
       </div>
@@ -123,7 +123,6 @@ export default function PaperView({ paper, relatedPapers }) {
                 {paper.year && <div><span className="text-[#999] text-[12px] block font-mono">Year</span><span className="text-[#1a1a1a]">{paper.year}</span></div>}
                 {paper.doi && <div><span className="text-[#999] text-[12px] block font-mono">DOI</span><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="text-[#b91c1c] hover:underline text-[13px] break-all">{paper.doi}</a></div>}
                 <div><span className="text-[#999] text-[12px] block font-mono">Type</span><span className="text-[#1a1a1a] capitalize">{paper.type}</span></div>
-                <div><span className="text-[#999] text-[12px] block font-mono">ISSN</span><span className="text-[#1a1a1a]">2960-0001 (Online)</span></div>
               </div>
 
               {/* Citation */}
@@ -168,7 +167,7 @@ export default function PaperView({ paper, relatedPapers }) {
       <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]">
         <div className="max-w-[1200px] mx-auto px-8 flex justify-between items-center flex-wrap gap-4 text-[11px]">
           <span>© 2026 Geo-Strategic Studies Organisation. All rights reserved.</span>
-          <span className="font-mono text-[10px] text-white/20">JGSSO · ISSN: 2960-0001 · Policy · Research · Analysis</span>
+          <span className="font-mono text-[10px] text-white/20">JGSSO · Policy · Research · Analysis</span>
         </div>
       </footer>
     </div>

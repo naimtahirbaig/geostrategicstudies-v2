@@ -6,6 +6,15 @@ export const revalidate = 60;
 export const metadata = {
   title: 'GSSO Journal of International Security Studies',
   description: 'An open-access, peer-reviewed journal in international relations, strategic studies, security studies and geopolitics, published by the Geo-Strategic Studies Organisation.',
+  alternates: { canonical: '/journal' },
+  openGraph: {
+    title: 'GSSO Journal of International Security Studies',
+    description: 'Open-access, peer-reviewed journal in international relations, strategic studies and geopolitics. Vol. 1, Issue 1 (2026).',
+    url: '/journal',
+    type: 'website',
+    siteName: 'Geo-Strategic Studies Organisation',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'GSSO Journal of International Security Studies' }],
+  },
 };
 
 const info = [

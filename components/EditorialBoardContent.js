@@ -4,7 +4,7 @@ import { useState } from 'react';
 export default function EditorialBoardContent() {
   const [reviewerForm, setReviewerForm] = useState({ name: '', email: '', institution: '', expertise: '', scholar_url: '' });
   const [reviewerSent, setReviewerSent] = useState(false);
-  const submitReviewer = async (e) => { e.preventDefault(); await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...reviewerForm, type: 'reviewer-registration' }) }); setReviewerSent(true); };
+  const submitReviewer = async (e) => { e.preventDefault(); const r = await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...reviewerForm, type: 'reviewer-registration' }) }); if (!r.ok) { const j = await r.json().catch(() => ({})); alert((j.error || 'Sorry, your submission could not be sent.') + ' You can also email us at info@geostrategicstudies.org.'); return; } setReviewerSent(true); };
   return (
     <>
       {/* EDITORIAL BOARD & GOVERNANCE */}

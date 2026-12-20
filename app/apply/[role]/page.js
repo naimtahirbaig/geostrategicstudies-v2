@@ -109,11 +109,12 @@ export default function ApplyPage({ params }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await fetch('/api/submissions', {
+    const r = await fetch('/api/submissions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...form, type: 'board-application', role: params.role })
     });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); alert((j.error || 'Sorry, your submission could not be sent.') + ' You can also email us at info@geostrategicstudies.org.'); return; }
     setSent(true);
   };
 

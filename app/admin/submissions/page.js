@@ -31,6 +31,11 @@ export default function SubmissionsAdmin() {
     load();
   };
 
+  const isNews = (c) => c.subject === 'Newsletter signup';
+  const subscribers = contacts.filter(isNews);
+  const messages = contacts.filter(c => !isNews(c));
+  const copyEmails = () => { navigator.clipboard.writeText(subscribers.map(c => c.email).join(', ')); alert(`${subscribers.length} email addresses copied.`); };
+
   const statusColors = { pending: 'text-amber-600 bg-amber-50', under_review: 'text-blue-600 bg-blue-50', accepted: 'text-emerald-600 bg-emerald-50', rejected: 'text-red-600 bg-red-50' };
   const statusIcons = { pending: Clock, under_review: AlertCircle, accepted: CheckCircle, rejected: XCircle };
 
@@ -44,17 +49,21 @@ export default function SubmissionsAdmin() {
       {/* Tabs */}
       <div className="flex gap-2 mb-6">
         <button onClick={() => { setTab('contact'); setSelected(null); }} className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition ${tab === 'contact' ? 'bg-navy text-white' : 'bg-white border text-gray-500 hover:bg-gray-50'}`}>
-          <Mail size={16} /> Contact Messages <span className="bg-white/20 text-[10px] px-1.5 py-0.5 rounded-full ml-1">{contacts.filter(c => !c.read).length}</span>
+          <Mail size={16} /> Contact Messages <span className="bg-white/20 text-[10px] px-1.5 py-0.5 rounded-full ml-1">{messages.filter(c => !c.read).length}</span>
         </button>
         <button onClick={() => { setTab('paper'); setSelected(null); }} className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition ${tab === 'paper' ? 'bg-navy text-white' : 'bg-white border text-gray-500 hover:bg-gray-50'}`}>
           <FileInput size={16} /> Paper Submissions <span className="bg-white/20 text-[10px] px-1.5 py-0.5 rounded-full ml-1">{paperSubs.filter(s => s.status === 'pending').length}</span>
+        </button>
+        <button onClick={() => { setTab('newsletter'); setSelected(null); }} className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition ${tab === 'newsletter' ? 'bg-navy text-white' : 'bg-white border text-gray-500 hover:bg-gray-50'}`}>
+          <Mail size={16} /> Newsletter <span className="bg-white/20 text-[10px] px-1.5 py-0.5 rounded-full ml-1">{subscribers.length}</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* List */}
         <div className="lg:col-span-1 space-y-2 max-h-[70vh] overflow-y-auto">
-          {tab === 'contact' && contacts.map(c => (
+          {tab === 'newsletter' && (<div className="bg-white border rounded-lg p-4"><div className="flex justify-between items-center mb-3"><div className="font-medium text-gray-900 text-sm">{subscribers.length} subscribers</div>{subscribers.length > 0 && <button onClick={copyEmails} className="text-xs bg-accent text-white px-3 py-1.5 rounded">Copy all emails</button>}</div>{subscribers.map(c => (<div key={c.id} className="flex justify-between items-center py-2 border-t text-sm"><span className="text-gray-800 break-all">{c.email}</span><button onClick={() => del(c.id, 'contact')} className="text-gray-400 hover:text-red-600 ml-2" aria-label="Remove subscriber"><Trash2 size={14} /></button></div>))}</div>)}
+          {tab === 'contact' && messages.map(c => (
             <div key={c.id} onClick={() => { setSelected({...c, _type: 'contact'}); markRead(c.id); }} className={`bg-white border rounded-lg p-4 cursor-pointer hover:shadow-sm transition ${selected?.id === c.id ? 'border-accent ring-1 ring-accent/20' : ''} ${!c.read ? 'border-l-4 border-l-accent' : ''}`}>
               <div className="flex justify-between items-start">
                 <div className="font-medium text-gray-900 text-sm">{c.name}</div>

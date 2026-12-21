@@ -2,10 +2,11 @@
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { LayoutDashboard, FileText, BookOpen, PenSquare, Mail, FileInput, Settings, LogOut, Globe } from 'lucide-react';
+import { LayoutDashboard, FileText, BookOpen, PenSquare, Mail, FileInput, Settings, LogOut, Globe, Home } from 'lucide-react';
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/homepage', label: 'Homepage & Pages', icon: Home },
   { href: '/admin/papers', label: 'Research Papers', icon: FileText },
   { href: '/admin/books', label: 'Books', icon: BookOpen },
   { href: '/admin/blog', label: 'Blog / News', icon: PenSquare },
@@ -29,7 +30,7 @@ export default function AdminLayout({ children }) {
   if (!session) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-50 flex font-ui">
       {/* Sidebar */}
       <aside className="w-64 bg-navy text-white flex flex-col fixed h-full z-50">
         <div className="p-5 border-b border-white/10">

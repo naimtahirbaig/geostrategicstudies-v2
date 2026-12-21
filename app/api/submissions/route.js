@@ -58,6 +58,19 @@ export async function POST(req) {
       return NextResponse.json({ ok: true, id: sub.id });
     }
 
+    // Newsletter sign-ups ("The GSSO Dispatch"): stored as contact submissions with subject "Newsletter signup".
+    if (type === 'newsletter') {
+      const email = str(data.email, 200).toLowerCase();
+      if (!isEmail(email)) return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+      const existing = await prisma.contactSubmission.findFirst({ where: { email, subject: 'Newsletter signup' } });
+      if (existing) return NextResponse.json({ ok: true, id: existing.id, already: true });
+      const sub = await prisma.contactSubmission.create({ data: { name: str(data.name, 200) || 'Newsletter subscriber', email, subject: 'Newsletter signup', message: 'Signed up for the GSSO Dispatch on the website.' } });
+      mails.push(sendMail({ to: INBOX.contact, subject: `New newsletter sign-up: ${email}`, text: `${email} signed up for the GSSO Dispatch.\n\nReference: ${sub.id}` }));
+      mails.push(sendMail({ to: email, replyTo: INBOX.contact, subject: 'You are subscribed to the GSSO Dispatch', text: `Thank you for signing up to the GSSO Dispatch from the Geo-Strategic Studies Organisation.\n\nWe will write when there is new research, a new journal issue or an event worth your time. To unsubscribe at any time, simply reply to any of our emails and ask.` + FOOTER }));
+      await Promise.allSettled(mails);
+      return NextResponse.json({ ok: true, id: sub.id });
+    }
+
     // Contact, reviewer registration and board applications are stored as contact submissions
     let rec, notify, confirm;
     if (type === 'reviewer-registration') {

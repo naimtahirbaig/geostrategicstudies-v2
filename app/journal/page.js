@@ -1,5 +1,9 @@
 import prisma from '@/lib/prisma';
-import IssueCover from '@/components/IssueCover';
+import PageShell from '@/components/site/PageShell';
+import Ornament from '@/components/site/Ornament';
+import NewsletterBox from '@/components/site/NewsletterBox';
+import JournalCover from '@/components/JournalCover';
+import { getContent, primaryArea, lede } from '@/lib/site';
 
 export const revalidate = 60;
 
@@ -40,76 +44,85 @@ const links = [
   ['Publication Ethics', '/ethics'],
   ['Call for Papers & Author Guidelines', '/submit'],
   ['Join the Reviewer Pool', '/editorial-board#reviewers'],
+  ['Research by Area & Region', '/research'],
   ['Terms of Use', '/terms'],
 ];
 
 export default async function JournalPage() {
-  const papers = await prisma.paper.findMany({ where: { published: true, type: 'working' }, orderBy: { createdAt: 'asc' } });
+  const [papers, content] = await Promise.all([
+    prisma.paper.findMany({ where: { published: true, type: 'working' }, orderBy: { createdAt: 'asc' } }),
+    getContent(prisma),
+  ]);
   return (
-    <div className="min-h-screen" style={{ fontFamily: "'Libre Franklin', sans-serif", background: '#faf9f6', color: '#3a3a3a' }}>
-      <nav className="sticky top-0 z-50 bg-white border-b border-[#d5d0c8]"><div className="max-w-[860px] mx-auto px-8 py-3 flex justify-between items-center"><a href="/" className="flex items-center gap-3"><svg width="36" height="36" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#0c1220" strokeWidth="1.5"/><ellipse cx="22" cy="22" rx="12" ry="20" stroke="#0c1220" strokeWidth="1" transform="rotate(25 22 22)"/><circle cx="22" cy="22" r="2.5" fill="#b91c1c"/></svg><div><strong className="font-serif text-base text-[#1a1a1a]">Geo-Strategic Studies</strong></div></a><a href="/" className="text-[13px] text-[#3a3a3a] hover:text-[#b91c1c]">&larr; Back to GSSO</a></div></nav>
-
-      <div className="max-w-[860px] mx-auto px-8 py-16">
-        <div className="flex flex-col sm:flex-row gap-8 items-start mb-12">
-          <IssueCover className="w-40 h-[213px] shrink-0 shadow-lg"/>
-          <div>
-            <div className="font-mono text-[11px] tracking-[.2em] text-[#b91c1c] uppercase">Published by the Geo-Strategic Studies Organisation</div>
-            <h1 className="font-serif text-4xl font-bold text-[#1a1a1a] mt-2 mb-3">GSSO Journal of International Security Studies</h1>
-            <p className="text-[#6b6b6b] text-sm mb-5">Online · Open Access · Peer Reviewed · Quarterly</p>
-            <div className="flex gap-3 flex-wrap">
-              <a href="#current-issue" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-5 py-2.5 rounded text-sm font-semibold transition">Current Issue</a>
-              <a href="/submit" className="border border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white text-[#1a1a1a] px-5 py-2.5 rounded text-sm font-semibold transition">Submit a Manuscript</a>
-            </div>
+    <PageShell address={content.address}>
+      {/* Title block with cover */}
+      <section className="wrap pt-14 pb-20 flex flex-wrap gap-14 items-center">
+        <div className="flex-[1_1_520px] min-w-0">
+          <div className="eyebrow text-burgundy mb-4">Published by the Geo-Strategic Studies Organisation</div>
+          <h1 className="display" style={{ fontSize: 'clamp(38px, 4.6vw, 64px)', lineHeight: 1.06 }}>GSSO Journal of International Security Studies</h1>
+          <p className="eyebrow text-bronze mt-5">Online · Open access · Peer reviewed · Quarterly</p>
+          <p className="text-[19px] mt-6 max-w-[640px]">The GSSO Journal of International Security Studies publishes original, peer-reviewed research, policy briefs and strategic commentaries in international relations, strategic studies, nuclear deterrence and arms control, geopolitics, regional security, emerging technologies, and peace and conflict. It aims to connect rigorous scholarship with policy-relevant analysis, and welcomes submissions from scholars and practitioners worldwide.</p>
+          <div className="flex gap-4 flex-wrap mt-8">
+            <a href="#current-issue" className="btn btn-burgundy">Current issue</a>
+            <a href="/submit" className="btn btn-outline">Submit a manuscript</a>
           </div>
         </div>
+        <div className="flex-[0_1_380px] flex justify-center mx-auto">
+          <JournalCover lines={papers.slice(0, 3).map(p => p.title.split(':')[0])} />
+        </div>
+      </section>
 
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-4">Aims &amp; Scope</h2>
-          <p className="text-[15px] leading-relaxed">The GSSO Journal of International Security Studies publishes original, peer-reviewed research, policy briefs and strategic commentaries in international relations, strategic studies, nuclear deterrence and arms control, geopolitics, regional security, emerging technologies, and peace and conflict. It aims to connect rigorous scholarship with policy-relevant analysis, and welcomes submissions from scholars and practitioners worldwide.</p>
-        </section>
-
-        <section id="current-issue" className="mb-12 scroll-mt-20">
-          <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-2">Current Issue</h2>
-          <p className="font-mono text-[12px] text-[#6f6f6f] mb-6">Vol. 1, Issue 1 (2026) · {papers.length} papers</p>
-          <ol className="space-y-6">
+      {/* Current issue */}
+      <section id="current-issue" className="bg-parchment border-y border-gold scroll-mt-4">
+        <div className="wrap py-20">
+          <div className="text-center mb-12">
+            <div className="eyebrow text-bronze mb-3">Current issue</div>
+            <h2 className="display" style={{ fontSize: 'clamp(34px, 3.8vw, 52px)' }}>Vol. 1, Issue 1 (2026)</h2>
+            <p className="ui text-[14px] text-muted mt-2">{papers.length} articles · Inaugural issue</p>
+            <Ornament w={56} className="mt-5" />
+          </div>
+          <ol className="border-b hair">
             {papers.map((p, i) => (
-              <li key={p.id} className="bg-white border border-[#d5d0c8] rounded p-5">
-                <div className="font-mono text-[11px] text-[#6f6f6f] uppercase tracking-wider mb-1">Article {i + 1}</div>
-                <a href={`/papers/${p.id}`} className="font-serif text-lg font-semibold text-[#1a1a1a] hover:text-[#b91c1c] leading-tight block">{p.title}</a>
-                <div className="text-[13px] text-[#b91c1c] mt-1">{p.authors}</div>
-                <div className="flex flex-wrap gap-4 mt-3 text-[12px] font-mono">
-                  <a href={`/papers/${p.id}`} className="text-[#1a1a1a] hover:text-[#b91c1c]">Abstract &amp; full text →</a>
-                  {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="text-[#1a1a1a] hover:text-[#b91c1c]">PDF</a>}
-                  {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" className="text-[#6f6f6f] hover:text-[#b91c1c]">DOI: {p.doi}</a>}
+              <li key={p.id} className="flex flex-wrap gap-x-8 gap-y-2 py-8 border-t hair">
+                <span className="display italic text-[30px] leading-none w-12 shrink-0" style={{ color: '#7E6029', fontWeight: 400 }}>{String(i + 1).padStart(2, '0')}</span>
+                <div className="flex-1 min-w-[260px]">
+                  <div className="eyebrow text-burgundy" style={{ letterSpacing: '0.16em' }}>Article {i + 1} · {primaryArea(p)}</div>
+                  <a href={`/papers/${p.id}`} className="display block text-[25px] leading-[1.25] mt-1.5 hover:text-burgundy">{p.title}</a>
+                  <div className="italic text-muted mt-1">{p.authors}</div>
+                  {p.abstract && <p className="text-[16px] mt-3 max-w-[860px]">{lede(p.abstract, 260)}</p>}
+                  <div className="ui flex flex-wrap gap-x-5 gap-y-1 mt-3 text-[14px]">
+                    <a href={`/papers/${p.id}`} className="link-gold">Abstract & full text →</a>
+                    {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="link-gold">PDF</a>}
+                    {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" className="text-muted hover:text-burgundy">doi:{p.doi}</a>}
+                  </div>
                 </div>
               </li>
             ))}
           </ol>
-        </section>
+        </div>
+      </section>
 
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-6">Journal Information</h2>
-          <div className="grid md:grid-cols-2 gap-4">
+      {/* Journal information */}
+      <section className="wrap py-20 flex flex-wrap gap-14 items-start">
+        <div className="flex-[1.5_1_520px] min-w-0">
+          <div className="eyebrow text-ink pb-3 border-b-2 border-gold">Journal information</div>
+          <dl className="grid sm:grid-cols-2 gap-x-10">
             {info.map(([l, v]) => (
-              <div key={l} className="bg-white border border-[#d5d0c8] rounded p-4">
-                <div className="font-mono text-[11px] text-[#6f6f6f] uppercase tracking-wider">{l}</div>
-                <div className="text-sm text-[#1a1a1a] mt-1">{v}</div>
+              <div key={l} className="py-4 border-b hair">
+                <dt className="eyebrow text-bronze">{l}</dt>
+                <dd className="text-[17px] text-ink mt-1">{v}</dd>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section className="mb-4">
-          <h2 className="font-serif text-2xl font-bold text-[#1a1a1a] border-b-2 border-[#1a1a1a] pb-2 mb-6">For Authors, Reviewers &amp; Readers</h2>
-          <div className="grid md:grid-cols-2 gap-3">
+          </dl>
+          <div className="eyebrow text-ink pb-3 border-b-2 border-gold mt-14">For authors, reviewers & readers</div>
+          <div className="grid sm:grid-cols-2 gap-x-10">
             {links.map(([l, h]) => (
-              <a key={l} href={h} className="bg-white border border-[#d5d0c8] rounded p-4 text-sm font-semibold text-[#1a1a1a] hover:border-[#b91c1c] hover:text-[#b91c1c] transition">{l} →</a>
+              <a key={l} href={h} className="display text-[19px] py-4 border-b hair hover:text-burgundy">{l} <span className="text-gold" aria-hidden="true">→</span></a>
             ))}
           </div>
-        </section>
-      </div>
-
-      <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]"><div className="max-w-[860px] mx-auto px-8 text-[11px] text-center">&copy; 2026 Geo-Strategic Studies Organisation.</div></footer>
-    </div>
+        </div>
+        <div className="flex-[1_1_340px] min-w-0"><NewsletterBox /></div>
+      </section>
+    </PageShell>
   );
 }

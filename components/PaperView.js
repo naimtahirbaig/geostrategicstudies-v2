@@ -1,175 +1,159 @@
 'use client';
 import { useState } from 'react';
+import PageShell from '@/components/site/PageShell';
 
-export default function PaperView({ paper, relatedPapers }) {
-  const [copied, setCopied] = useState(false);
+const SITE = 'https://www.geostrategicstudies.org';
 
-  const citation = `${paper.authors} (${paper.year}). "${paper.title}." ${paper.journal || 'GSSO Journal of International Security Studies'}${paper.doi ? `. DOI: ${paper.doi}` : ''}.`;
+function kind(p) {
+  if (p.type === 'working') return 'Journal article';
+  if (p.type === 'brief') return 'Policy brief';
+  if (p.type === 'thesis') return 'Thesis';
+  return 'Research paper';
+}
 
-  const copyCitation = () => {
-    navigator.clipboard.writeText(citation);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+export default function PaperView({ paper, relatedPapers = [] }) {
+  const [copied, setCopied] = useState('');
+  const [size, setSize] = useState(18);
+  const isJournal = paper.type === 'working';
+  const isPdf = !!paper.url && /\.pdf($|\?)/i.test(paper.url);
+  const link = `${SITE}/papers/${paper.id}`;
+  const journal = paper.journal || 'GSSO Journal of International Security Studies';
+  const citation = `${paper.authors} (${paper.year || '2026'}). "${paper.title}." ${journal}${paper.doi ? `. https://doi.org/${paper.doi}` : ''}.`;
+
+  const copy = (text, what) => {
+    try { navigator.clipboard.writeText(text); } catch (e) { /* ignore */ }
+    setCopied(what);
+    setTimeout(() => setCopied(''), 2000);
   };
 
-  const sections = paper.fullText ? paper.fullText.split(/\n(?=#{1,3}\s|(?:\d+\.\s))/) : [];
+  const paras = paper.fullText ? paper.fullText.split('\n\n') : [];
 
   return (
-    <div className="min-h-screen" style={{ fontFamily: "'Libre Franklin', sans-serif", background: '#faf9f6', color: '#3a3a3a' }}>
-      {/* TOPBAR */}
-      <div className="bg-[#0c1220] py-1.5 text-[11px] text-white/50 tracking-wide">
-        <div className="max-w-[1200px] mx-auto px-8 flex justify-between items-center">
-          <span>GSSO Journal of International Security Studies</span>
-          <a href="/" className="hover:text-white/80 transition">← Back to GSSO</a>
+    <PageShell>
+      {/* Title block */}
+      <header className="wrap pt-14 pb-12 text-center">
+        <div className="eyebrow text-burgundy">{kind(paper)}{isJournal ? ' · Vol. 1, Issue 1 (2026)' : paper.journal ? ` · ${paper.journal}` : ''}</div>
+        <h1 className="display max-w-[980px] mx-auto mt-5" style={{ fontSize: paper.title.length > 90 ? 'clamp(30px, 3.4vw, 46px)' : 'clamp(34px, 4vw, 56px)', lineHeight: 1.1 }}>{paper.title}</h1>
+        <p className="italic text-[20px] text-muted mt-5">{paper.authors}</p>
+        <div className="ui flex flex-wrap justify-center gap-x-5 gap-y-1 mt-3 text-[14px] text-muted">
+          {paper.year && <span>{paper.year}</span>}
+          {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="hover:text-burgundy">doi:{paper.doi}</a>}
+          {isJournal && <span>Open access · CC BY 4.0</span>}
         </div>
-      </div>
-
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 bg-white border-b border-[#d5d0c8]">
-        <div className="max-w-[1200px] mx-auto px-8 py-3 flex justify-between items-center">
-          <a href="/" className="flex items-center gap-3">
-            <svg width="36" height="36" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#0c1220" strokeWidth="1.5"/><ellipse cx="22" cy="22" rx="12" ry="20" stroke="#0c1220" strokeWidth="1" transform="rotate(25 22 22)"/><circle cx="22" cy="22" r="2.5" fill="#b91c1c"/></svg>
-            <div><strong className="font-serif text-base text-[#1a1a1a]">Geo-Strategic Studies</strong><br/><span className="font-mono text-[8px] tracking-[.22em] text-[#b91c1c] uppercase">Journal · Vol. 1, No. 11</span></div>
-          </a>
-          <div className="flex items-center gap-3">
-            <a href="/#journal" className="text-[13px] font-medium text-[#3a3a3a] px-3 py-2 rounded hover:text-[#b91c1c] hover:bg-red-50 transition">All Papers</a>
-            <a href="/#submissions" className="text-[13px] font-medium bg-[#b91c1c] text-white px-4 py-2 rounded hover:bg-[#8b1515] transition">Submit Paper</a>
-          </div>
+        <div className="flex flex-wrap justify-center gap-3 mt-7">
+          {isPdf && <a href={paper.url} target="_blank" rel="noreferrer" className="btn btn-burgundy">Download PDF</a>}
+          {paper.url && !isPdf && <a href={paper.url} target="_blank" rel="noreferrer" className="btn btn-burgundy">View publication ↗</a>}
+          <a href="#cite" className="btn btn-outline">Cite this {isJournal ? 'article' : 'paper'}</a>
         </div>
-      </nav>
-
-      {/* PAPER HEADER */}
-      <header className="bg-[#0c1220] text-white pt-16 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)', backgroundSize: '40px 40px' }} />
-        <div className="max-w-[860px] mx-auto px-8 relative z-10">
-          <div className="flex items-center gap-3 mb-6">
-            <span className={`font-mono text-[10px] uppercase px-2.5 py-1 rounded ${paper.type === 'paper' ? 'bg-red-500/20 text-red-300' : paper.type === 'brief' ? 'bg-green-500/20 text-green-300' : 'bg-purple-500/20 text-purple-300'}`}>{paper.type === 'paper' ? 'Research Paper' : paper.type === 'brief' ? 'Policy Brief' : 'Thesis'}</span>
-            <span className="font-mono text-[10px] text-white/30">|</span>
-            <span className="font-mono text-[10px] text-white/40">{paper.journal}</span>
-          </div>
-          <h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight mb-6">{paper.title}</h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
-            <span className="text-[#a67c37] font-medium">{paper.authors}</span>
-            {paper.year && <span className="font-mono text-[12px]">{paper.year}</span>}
-            {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="font-mono text-[12px] text-white/40 hover:text-[#a67c37] transition">DOI: {paper.doi}</a>}
-          </div>
+        <div className="flex justify-center items-center gap-4 mt-10" aria-hidden="true">
+          <span style={{ width: 100, height: 1, background: '#C5A059' }} /><span style={{ width: 8, height: 8, background: '#C5A059', transform: 'rotate(45deg)' }} /><span style={{ width: 100, height: 1, background: '#C5A059' }} />
         </div>
       </header>
 
-      {/* PAPER CONTENT */}
-      <div className="max-w-[1200px] mx-auto px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12">
-          {/* Main Content */}
-          <article>
-            {/* Abstract */}
-            <div className="bg-[#f2f0eb] border border-[#d5d0c8] rounded p-6 mb-8">
-              <h2 className="font-mono text-[11px] uppercase tracking-wider text-[#b91c1c] mb-3">Abstract</h2>
-              <p className="text-[15px] text-[#3a3a3a] leading-relaxed">{paper.abstract}</p>
-            </div>
+      <div className="wrap pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-14">
+          <article className="min-w-0">
+            <section className="bg-parchment border border-gold p-8">
+              <h2 className="eyebrow text-burgundy mb-3">Abstract</h2>
+              <p className="text-[18px] leading-[1.75] text-body">{paper.abstract}</p>
+            </section>
 
-            {/* Keywords */}
             {paper.tags && (
-              <div className="mb-8">
-                <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#999] mb-2">Keywords</h3>
-                <div className="flex flex-wrap gap-2">
-                  {paper.tags.split(',').map(t => (
-                    <span key={t} className="font-mono text-[11px] px-3 py-1 bg-[#f2f0eb] border border-[#d5d0c8] rounded text-[#6b6b6b]">{t.trim()}</span>
+              <section className="mt-8">
+                <h2 className="eyebrow text-bronze mb-3">Keywords</h2>
+                <ul className="flex flex-wrap gap-2">
+                  {paper.tags.split(',').map(t => t.trim()).filter(Boolean).map(t => (
+                    <li key={t}><a href={`/research?q=${encodeURIComponent(t)}`} className="ui text-[13px] px-3 py-1.5 border border-[#D6CFC3] bg-[#FFFDF8] hover:border-burgundy hover:text-burgundy inline-block">{t}</a></li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </section>
             )}
 
-            {/* Full Text */}
             {paper.fullText ? (
-              <div className="prose prose-lg max-w-none">
-                <div className="text-[15px] text-[#3a3a3a] leading-[1.9] space-y-5" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-                  {paper.fullText.split('\n\n').map((para, i) => {
-                    if (para.match(/^#{1,3}\s/) || para.match(/^\d+\.\s/)) {
+              <section className="mt-12">
+                <div className="flex justify-between items-center pb-3 border-b-2 border-gold">
+                  <h2 className="eyebrow text-ink">Full text</h2>
+                  <div className="flex gap-2" role="group" aria-label="Text size">
+                    <button type="button" onClick={() => setSize(s => Math.max(15, s - 1))} aria-label="Smaller text" className="ui w-11 h-11 border border-[#D6CFC3] hover:border-burgundy">A−</button>
+                    <button type="button" onClick={() => setSize(s => Math.min(24, s + 1))} aria-label="Larger text" className="ui w-11 h-11 border border-[#D6CFC3] hover:border-burgundy text-[18px]">A+</button>
+                  </div>
+                </div>
+                <div className="mt-6 space-y-5 text-body" style={{ fontSize: size, lineHeight: 1.8 }}>
+                  {paras.map((para, i) => {
+                    if (/^#{1,3}\s/.test(para) || /^\d+\.\s/.test(para)) {
                       const text = para.replace(/^#{1,3}\s*/, '').replace(/^\*\*|\*\*$/g, '');
-                      return <h2 key={i} className="font-serif text-xl font-bold text-[#1a1a1a] mt-10 mb-4 pt-6 border-t border-[#e8e4dc]">{text}</h2>;
+                      return <h3 key={i} className="display text-[26px] mt-10 pt-6 border-t hair">{text}</h3>;
                     }
-                    if (para.match(/^>\s/)) {
-                      return <blockquote key={i} className="border-l-3 border-[#b91c1c] pl-5 italic text-[#6b6b6b] my-6">{para.replace(/^>\s*/, '')}</blockquote>;
-                    }
+                    if (/^>\s/.test(para)) return <blockquote key={i} className="border-l-2 border-gold pl-5 italic text-muted my-6">{para.replace(/^>\s*/, '')}</blockquote>;
                     return <p key={i}>{para}</p>;
                   })}
                 </div>
-              </div>
-            ) : (
-              <div className="bg-white border border-[#d5d0c8] rounded p-12 text-center">
-                <div className="text-4xl mb-4">📄</div>
-                <h3 className="font-serif text-xl font-bold text-[#1a1a1a] mb-2">Full Text Available</h3>
-                <p className="text-sm text-[#6b6b6b] mb-6 max-w-md mx-auto">
-                  The complete paper is published in the GSSO Journal of International Security Studies, Vol. 1, Issue 1 (2026). 
-                  Access the full text through our journal or the author's institutional profile.
-                </p>
-                <div className="flex gap-3 justify-center flex-wrap">
-                  {paper.url && <a href={paper.url} target="_blank" rel="noreferrer" className="bg-[#b91c1c] hover:bg-[#8b1515] text-white px-5 py-2.5 rounded text-sm font-semibold transition">View on ResearchGate →</a>}
-                  {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="border border-[#1a1a1a] text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white px-5 py-2.5 rounded text-sm font-semibold transition">View via DOI →</a>}
-                  <a href="mailto:editor@geostrategicstudies.org?subject=Request Full Text: ${encodeURIComponent(paper.title)}" className="border border-[#1a1a1a] text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white px-5 py-2.5 rounded text-sm font-semibold transition">Request Full Text</a>
+              </section>
+            ) : isPdf ? (
+              <section className="mt-12">
+                <div className="flex justify-between items-center pb-3 border-b-2 border-gold">
+                  <h2 className="eyebrow text-ink">Read the article</h2>
+                  <a href={paper.url} target="_blank" rel="noreferrer" className="link-gold text-[14px]">Open PDF in a new tab ↗</a>
                 </div>
-              </div>
+                <iframe src={paper.url} title={`PDF: ${paper.title}`} className="w-full mt-6 border border-gold bg-[#FFFDF8]" style={{ height: '85vh' }} />
+              </section>
+            ) : (
+              <section className="mt-12 border border-gold bg-[#FFFDF8] p-10 text-center">
+                <div className="text-gold text-[30px]" aria-hidden="true">❦</div>
+                <h2 className="display text-[26px] mt-2">Full text</h2>
+                <p className="text-muted mt-2 max-w-[520px] mx-auto">{paper.url ? 'The full text is available from the original publisher.' : 'Contact the editorial office to request the full manuscript.'}</p>
+                <div className="flex gap-3 justify-center flex-wrap mt-6">
+                  {paper.url && <a href={paper.url} target="_blank" rel="noreferrer" className="btn btn-burgundy">View publication ↗</a>}
+                  {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="btn btn-outline">View via DOI</a>}
+                  <a href={`mailto:editor@geostrategicstudies.org?subject=${encodeURIComponent('Request full text: ' + paper.title)}`} className="btn btn-outline">Request full text</a>
+                </div>
+              </section>
             )}
           </article>
 
-          {/* Sidebar */}
-          <aside className="space-y-6">
-            {/* Paper Info Card */}
-            <div className="bg-white border border-[#d5d0c8] rounded p-5 sticky top-20">
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#b91c1c] mb-4">Paper Details</h3>
-              <div className="space-y-3 text-sm">
-                <div><span className="text-[#999] text-[12px] block font-mono">Authors</span><span className="text-[#1a1a1a] font-medium">{paper.authors}</span></div>
-                {paper.journal && <div><span className="text-[#999] text-[12px] block font-mono">Published In</span><span className="text-[#1a1a1a]">{paper.journal}</span></div>}
-                {paper.year && <div><span className="text-[#999] text-[12px] block font-mono">Year</span><span className="text-[#1a1a1a]">{paper.year}</span></div>}
-                {paper.doi && <div><span className="text-[#999] text-[12px] block font-mono">DOI</span><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="text-[#b91c1c] hover:underline text-[13px] break-all">{paper.doi}</a></div>}
-                <div><span className="text-[#999] text-[12px] block font-mono">Type</span><span className="text-[#1a1a1a] capitalize">{paper.type}</span></div>
-              </div>
+          <aside className="space-y-8">
+            <div className="lg:sticky lg:top-6 space-y-8">
+              <section className="border-t-2 border-gold pt-5">
+                <h2 className="eyebrow text-burgundy mb-4">{isJournal ? 'Article' : 'Paper'} details</h2>
+                <dl className="space-y-3 text-[16px]">
+                  <div><dt className="eyebrow text-bronze">Authors</dt><dd className="text-ink">{paper.authors}</dd></div>
+                  <div><dt className="eyebrow text-bronze">Published in</dt><dd className="text-ink">{journal}</dd></div>
+                  {paper.year && <div><dt className="eyebrow text-bronze">Year</dt><dd className="text-ink">{paper.year}</dd></div>}
+                  {paper.doi && <div><dt className="eyebrow text-bronze">DOI</dt><dd><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="link-gold break-all">{paper.doi}</a></dd></div>}
+                  <div><dt className="eyebrow text-bronze">Type</dt><dd className="text-ink">{kind(paper)}</dd></div>
+                </dl>
+              </section>
 
-              {/* Citation */}
-              <div className="mt-5 pt-5 border-t border-[#e8e4dc]">
-                <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#999] mb-2">Cite This Paper</h4>
-                <div className="bg-[#f2f0eb] rounded p-3 text-[11px] text-[#3a3a3a] font-mono leading-relaxed mb-2">{citation}</div>
-                <button onClick={copyCitation} className={`w-full py-2 rounded text-[12px] font-semibold transition ${copied ? 'bg-emerald-500 text-white' : 'bg-[#1a1a1a] hover:bg-[#333] text-white'}`}>
-                  {copied ? '✓ Copied!' : 'Copy Citation'}
-                </button>
-              </div>
+              <section id="cite" className="border-t-2 border-gold pt-5 scroll-mt-6">
+                <h2 className="eyebrow text-burgundy mb-3">Cite this {isJournal ? 'article' : 'paper'}</h2>
+                <p className="bg-parchment border hair p-4 text-[15px] leading-relaxed">{citation}</p>
+                <button type="button" onClick={() => copy(citation, 'cite')} className="btn btn-burgundy w-full mt-3">{copied === 'cite' ? 'Copied ✓' : 'Copy citation'}</button>
+              </section>
 
-              {/* Share */}
-              <div className="mt-5 pt-5 border-t border-[#e8e4dc]">
-                <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#999] mb-2">Share</h4>
-                <div className="flex gap-2">
-                  <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(paper.title)}&url=${encodeURIComponent(`https://geostrategicstudies.org/papers/${paper.id}`)}`} target="_blank" rel="noreferrer" className="flex-1 text-center py-2 bg-[#f2f0eb] rounded text-[11px] text-[#3a3a3a] hover:bg-[#e8e4dc] transition font-medium">Twitter/X</a>
-                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://geostrategicstudies.org/papers/${paper.id}`)}`} target="_blank" rel="noreferrer" className="flex-1 text-center py-2 bg-[#f2f0eb] rounded text-[11px] text-[#3a3a3a] hover:bg-[#e8e4dc] transition font-medium">LinkedIn</a>
-                  <button onClick={() => { navigator.clipboard.writeText(`https://geostrategicstudies.org/papers/${paper.id}`); }} className="flex-1 text-center py-2 bg-[#f2f0eb] rounded text-[11px] text-[#3a3a3a] hover:bg-[#e8e4dc] transition font-medium">Copy Link</button>
+              <section className="border-t-2 border-gold pt-5">
+                <h2 className="eyebrow text-burgundy mb-3">Share</h2>
+                <div className="ui grid grid-cols-3 gap-2 text-[13px] font-semibold">
+                  <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(paper.title)}&url=${encodeURIComponent(link)}`} target="_blank" rel="noreferrer" className="text-center py-3 border border-[#D6CFC3] hover:border-burgundy hover:text-burgundy">X / Twitter</a>
+                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link)}`} target="_blank" rel="noreferrer" className="text-center py-3 border border-[#D6CFC3] hover:border-burgundy hover:text-burgundy">LinkedIn</a>
+                  <button type="button" onClick={() => copy(link, 'link')} className="py-3 border border-[#D6CFC3] hover:border-burgundy hover:text-burgundy">{copied === 'link' ? 'Copied ✓' : 'Copy link'}</button>
                 </div>
-              </div>
-            </div>
+              </section>
 
-            {/* Related Papers */}
-            {relatedPapers.length > 0 && (
-              <div className="bg-white border border-[#d5d0c8] rounded p-5">
-                <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#b91c1c] mb-4">More from This Volume</h3>
-                <div className="space-y-3">
+              {relatedPapers.length > 0 && (
+                <section className="border-t-2 border-gold pt-5">
+                  <h2 className="eyebrow text-burgundy mb-2">{isJournal ? 'More from this issue' : 'More research'}</h2>
                   {relatedPapers.map(rp => (
-                    <a key={rp.id} href={`/papers/${rp.id}`} className="block py-2 border-b border-[#f2f0eb] last:border-0 hover:text-[#b91c1c] transition">
-                      <div className="font-serif text-[13px] font-semibold text-[#1a1a1a] leading-tight hover:text-[#b91c1c]">{rp.title}</div>
-                      <div className="text-[11px] text-[#999] mt-0.5">{rp.authors}</div>
+                    <a key={rp.id} href={`/papers/${rp.id}`} className="group block py-3 border-b hair">
+                      <span className="display block text-[17px] leading-[1.3] group-hover:text-burgundy">{rp.title}</span>
+                      <span className="block italic text-muted text-[14px] mt-0.5">{rp.authors}</span>
                     </a>
                   ))}
-                </div>
-              </div>
-            )}
+                </section>
+              )}
+            </div>
           </aside>
         </div>
       </div>
-
-      {/* FOOTER */}
-      <footer className="bg-[#080d18] text-white/30 py-8 border-t-[3px] border-[#b91c1c]">
-        <div className="max-w-[1200px] mx-auto px-8 flex justify-between items-center flex-wrap gap-4 text-[11px]">
-          <span>© 2026 Geo-Strategic Studies Organisation. All rights reserved.</span>
-          <span className="font-mono text-[10px] text-white/20">GSSO Journal of International Security Studies · Policy · Research · Analysis</span>
-        </div>
-      </footer>
-    </div>
+    </PageShell>
   );
 }

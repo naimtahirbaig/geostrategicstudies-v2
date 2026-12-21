@@ -22,8 +22,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="font-sans bg-[#faf9f6] text-gray-600">
+    <html lang="en-GB">
+      <body className="font-sans bg-cream text-body">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

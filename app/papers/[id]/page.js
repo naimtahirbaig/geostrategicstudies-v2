@@ -64,8 +64,8 @@ export default async function PaperPage({ params }) {
   
   // Get other papers for "More from this volume"
   const relatedPapers = await prisma.paper.findMany({
-    where: { published: true, id: { not: paper.id } },
-    orderBy: { createdAt: 'desc' },
+    where: paper.type === 'working' ? { published: true, type: 'working', id: { not: paper.id } } : { published: true, id: { not: paper.id } },
+    orderBy: { createdAt: paper.type === 'working' ? 'asc' : 'desc' },
     take: 5,
   });
 

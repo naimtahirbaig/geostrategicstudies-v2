@@ -11,7 +11,7 @@ function kind(p) {
   return 'Research paper';
 }
 
-export default function PaperView({ paper, relatedPapers = [] }) {
+export default function PaperView({ paper, relatedPapers = [], subscriber = true }) {
   const [copied, setCopied] = useState('');
   const [size, setSize] = useState(18);
   const isJournal = paper.type === 'working';
@@ -26,7 +26,8 @@ export default function PaperView({ paper, relatedPapers = [] }) {
     setTimeout(() => setCopied(''), 2000);
   };
 
-  const paras = paper.fullText ? paper.fullText.split('\n\n') : [];
+  const locked = !subscriber && (paper.fullText || isPdf);
+  const paras = paper.fullText && paper.fullText !== 'LOCKED' ? paper.fullText.split('\n\n') : [];
 
   return (
     <PageShell>
@@ -38,7 +39,7 @@ export default function PaperView({ paper, relatedPapers = [] }) {
         <div className="ui flex flex-wrap justify-center gap-x-5 gap-y-1 mt-3 text-[14px] text-muted">
           {paper.year && <span>{paper.year}</span>}
           {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="hover:text-burgundy">doi:{paper.doi}</a>}
-          {isJournal && <span>Open access · CC BY 4.0</span>}
+          {isJournal && <span>CC BY 4.0 · Free for subscribers</span>}
         </div>
         <div className="flex flex-wrap justify-center gap-3 mt-7">
           {isPdf && <a href={paper.url} target="_blank" rel="noreferrer" className="btn btn-burgundy">Download PDF</a>}
@@ -69,7 +70,17 @@ export default function PaperView({ paper, relatedPapers = [] }) {
               </section>
             )}
 
-            {paper.fullText ? (
+            {locked ? (
+              <section className="mt-12 border border-gold bg-[#FFFDF8] p-10 text-center">
+                <div className="text-gold text-[30px]" aria-hidden="true">❦</div>
+                <h2 className="display text-[26px] mt-2">Read the full paper</h2>
+                <p className="text-muted mt-2 max-w-[520px] mx-auto">The full text is free for subscribers. Enter your email address, confirm it with the link we send, and you can read and download every paper.</p>
+                <div className="flex gap-3 justify-center flex-wrap mt-6">
+                  <a href={`/subscribe?next=${encodeURIComponent('/papers/' + paper.id)}`} className="btn btn-burgundy">Subscribe to read</a>
+                  {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" className="btn btn-outline">Open-access copy via DOI</a>}
+                </div>
+              </section>
+            ) : paper.fullText ? (
               <section className="mt-12">
                 <div className="flex justify-between items-center pb-3 border-b-2 border-gold">
                   <h2 className="eyebrow text-ink">Full text</h2>

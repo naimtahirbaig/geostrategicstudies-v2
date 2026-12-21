@@ -1,8 +1,10 @@
 import prisma from '@/lib/prisma';
 import PaperView from '@/components/PaperView';
 import { notFound } from 'next/navigation';
+import { cookies } from 'next/headers';
+import { COOKIE, verifyToken } from '@/lib/subscriber';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic'; // the full text depends on whether the reader is a confirmed subscriber
 
 const SITE = 'https://www.geostrategicstudies.org';
 const JOURNAL = 'GSSO Journal of International Security Studies';
@@ -36,7 +38,6 @@ export async function generateMetadata({ params }) {
       citation_abstract_html_url: SITE + path,
     });
     if (paper.doi) other.citation_doi = paper.doi;
-    if (paper.url) other.citation_pdf_url = paper.url.startsWith('http') ? paper.url : SITE + paper.url;
     if (paper.tags) other.citation_keywords = paper.tags;
   }
 
@@ -69,5 +70,9 @@ export default async function PaperPage({ params }) {
     take: 5,
   });
 
-  return <PaperView paper={paper} relatedPapers={relatedPapers} />;
+  const token = cookies().get(COOKIE)?.value;
+  const subscriber = !!(token && (await verifyToken(token, 'a')));
+  // The full text is never sent to readers who have not confirmed their email address.
+  const shown = subscriber ? paper : { ...paper, fullText: paper.fullText ? 'LOCKED' : null };
+  return <PaperView paper={shown} relatedPapers={relatedPapers} subscriber={subscriber} />;
 }

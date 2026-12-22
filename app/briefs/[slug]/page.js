@@ -15,11 +15,14 @@ export function generateMetadata({ params }) {
   const b = getBrief(params.slug);
   if (!b) return { title: 'Brief not found' };
   const path = `/briefs/${b.slug}`;
+  // Shared links show the day's thumbnail when there is one (public/brief-videos/YYYY-MM-DD.jpg).
+  const image = b.image ? { url: `${SITE}${b.image}`, width: 1280, height: 720, alt: b.title } : { url: '/og-image.png', width: 1200, height: 630 };
   return {
     title: `${b.title} — Daily Brief, Geo-Strategic Studies Organisation`,
     description: b.summary,
     alternates: { canonical: path },
-    openGraph: { title: b.title, description: b.summary, type: 'article', url: path, siteName: 'Geo-Strategic Studies Organisation', publishedTime: b.date, images: [{ url: '/og-image.png', width: 1200, height: 630 }] },
+    openGraph: { title: b.title, description: b.summary, type: 'article', url: path, siteName: 'Geo-Strategic Studies Organisation', publishedTime: b.date, images: [image] },
+    twitter: { card: 'summary_large_image', title: b.title, description: b.summary, images: [image.url] },
   };
 }
 

@@ -23,3 +23,5 @@ Paragraph with a [link](https://example.org) and **bold** text.
 
 - [Publisher: article title](https://example.org/article)
 ```
+
+If `public/brief-videos/YYYY-MM-DD.jpg` exists, shared links to that day's brief show it as their picture.

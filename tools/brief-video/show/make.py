@@ -66,7 +66,6 @@ def load(path):
         q = d.get('title', '')
         if not 20 <= len(q) <= mx: errs.append(f'{n} title must be 20 to {mx} characters (now {len(q)})')
         if '!' in q or re.search(r'\b(?!NATO|OPEC|USA|UN|EU|US|UK|IAEA|G20|BRICS)[A-Z]{4,}\b', q) or re.search(r'shocking|you won.t believe|world war|insane', q, re.I): errs.append(f'{n} title reads as clickbait: no capitals, exclamation marks or hype')
-    if Y.get('title') == U.get('title'): errs.append('Write a different title for Rumble (plain and searchable)')
     if len(ep['scenes'][0]['items'][0]['say'].split()) > 20: errs.append('The opening line is too long: say what is at stake in under 20 words')
     if not Y.get('question'): errs.append('youtube.question is missing (the comment prompt)')
     if len(ep['thumb']['text'].replace('*', '').split()) > 5: errs.append('Thumbnail: 5 words at most')

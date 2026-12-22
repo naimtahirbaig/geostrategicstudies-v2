@@ -45,7 +45,7 @@ Every scene after the ident has `part` (short, repeated from the previous scene 
 ## Rules the tool enforces
 - Nothing about Pakistan or the rest of South Asia, in words or on maps.
 - No fills for countries with disputed borders (Ukraine, Russia, Israel, China and others): use pins or place names.
-- Titles without capitals, exclamation marks or hype. YouTube title: 80 characters at most, curiosity plus the key search words. Rumble title: different, plain and searchable.
+- Titles without capitals, exclamation marks or hype. YouTube title: 80 characters at most, curiosity plus the key search words. Rumble title: 100 characters at most, different, plain and searchable.
 - Thumbnail: 5 words at most, and the video must answer it.
 
 ## Rules you must keep

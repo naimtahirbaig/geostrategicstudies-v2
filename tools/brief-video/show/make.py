@@ -62,7 +62,7 @@ def load(path):
         ev = len(cueables(s)) + 1
         if sec / ev > 13: print(f'NOTE {w}: about {sec:.0f} s with only {ev} visual changes; split it or add items')
     Y, U = ep.get('youtube', {}), ep.get('rumble', {})
-    for n, d, mx in (('youtube', Y, 80), ('rumble', U, 110)):
+    for n, d, mx in (('youtube', Y, 80), ('rumble', U, 100)):
         q = d.get('title', '')
         if not 20 <= len(q) <= mx: errs.append(f'{n} title must be 20 to {mx} characters (now {len(q)})')
         if '!' in q or re.search(r'\b(?!NATO|OPEC|USA|UN|EU|US|UK|IAEA|G20|BRICS)[A-Z]{4,}\b', q) or re.search(r'shocking|you won.t believe|world war|insane', q, re.I): errs.append(f'{n} title reads as clickbait: no capitals, exclamation marks or hype')

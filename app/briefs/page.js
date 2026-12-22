@@ -12,14 +12,14 @@ export const metadata = {
 
 export default function BriefsPage() {
   const briefs = listBriefs();
-  const latest = briefs.find(b => b.youtube || b.rumble);
+  const latest = briefs.find(b => b.youtube || b.video || b.rumble);
   return (
     <PageShell>
       <PageIntro eyebrow="Daily Briefs" title="The day in strategy">
         A short daily brief on international security, geopolitics and strategy, with the sources behind it.
       </PageIntro>
       <section className="wrap pb-16 max-w-[860px]">
-        {latest && <BriefVideo youtube={latest.youtube} rumble={latest.rumble} title={latest.title} />}
+        {latest && <BriefVideo youtube={latest.youtube} rumble={latest.rumble} video={latest.video} title={latest.title} />}
         {briefs.length ? briefs.map(b => (
           <article key={b.slug} className="py-8 border-b hair">
             <div className="eyebrow text-bronze">{formatDate(b.date)}</div>

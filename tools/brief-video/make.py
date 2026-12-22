@@ -6,6 +6,7 @@
 
 Script format:
   title: Headline
+  thumb: 3 to 5 big words for the thumbnail
   date: 2026-12-22
 
   ## Slide heading
@@ -69,6 +70,20 @@ def slide(date, heading, points, n=None, total=None):
     if n: d.text((W - 150, H - 46), f'{n} / {total}', font=font(18), fill=GOLD)
     return im
 
+def thumbnail(date, words):
+    im = Image.new('RGB', (W, H), BURGUNDY); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 28, H), fill=GOLD)
+    for size in range(150, 60, -6):
+        f = font(size, True)
+        lines = wrap(d, words.upper(), f, W - 180)
+        if len(lines) <= 3 and len(lines) * size * 1.15 < 470 and all(d.textlength(l, font=f) <= W - 180 for l in lines): break
+    y = 80
+    for i, line in enumerate(lines):
+        d.text((90, y), line, font=f, fill=GOLD if i == len(lines) - 1 else CREAM); y += int(size * 1.15)
+    d.text((90, H - 120), f'DAILY BRIEF  |  {date}', font=font(38, True), fill=CREAM)
+    d.text((90, H - 66), 'Geo-Strategic Studies Organisation', font=font(28), fill=GOLD)
+    return im
+
 def parse(path):
     head, *parts = re.split(r'^## +', open(path, encoding='utf8').read(), flags=re.M)
     meta = dict((k.strip(), v.strip()) for k, v in (l.split(':', 1) for l in head.splitlines() if ':' in l))
@@ -105,7 +120,7 @@ def main(script, out):
     sf.write(f'{out}/voice.wav', np.concatenate(audio), sr)
     open(f'{out}/list.txt', 'w').write('\n'.join(concat) + '\n')
     open(f'{out}/chapters.txt', 'w').write('\n'.join(chapters) + '\n')
-    slide(date, meta['title'], []).save(f'{out}/thumbnail.jpg', quality=90)
+    thumbnail(date, meta.get('thumb') or meta['title']).save(f'{out}/thumbnail.jpg', quality=90)
     for kbps, crf in ((24, 34), (20, 42), (16, 50)):
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{out}/list.txt',
             '-i', f'{out}/voice.wav', '-r', '2', '-c:v', 'libvpx-vp9', '-crf', str(crf), '-b:v', '0', '-g', '120',
